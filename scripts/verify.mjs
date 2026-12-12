@@ -193,9 +193,19 @@ function writeClaims(results) {
       return cells.join('|');
     })
     .join('\n');
-  const detail = Object.entries(results).map(([id, r]) => `- (${id}) **${r.status}**: ${r.detail}`).join('\n');
-  md = replaceBlock(md, 'verify', detail);
+  // Keep the detail lines of claims not checked this time (verify --claim a).
+  const old = new Map([...readBlock(md, 'verify').matchAll(/^- \(([a-z])\) .*$/gm)].map((m) => [m[1], m[0]]));
+  for (const [id, r] of Object.entries(results)) old.set(id, `- (${id}) **${r.status}**: ${r.detail}`);
+  md = replaceBlock(md, 'verify', CLAIM_IDS.filter((id) => old.has(id)).map((id) => old.get(id)).join('\n'));
   writeFileSync(path, md);
+  // The claims table itself, for the README.
+  return md.split('\n').filter((l) => /^\|\s*(Claim\s*\||---|\([a-z]\))/.test(l)).join('\n');
+}
+
+function readBlock(text, name) {
+  const i = text.indexOf(`<!-- ${name}:start -->`);
+  const j = text.indexOf(`<!-- ${name}:end -->`);
+  return i < 0 || j < i ? '' : text.slice(i, j);
 }
 
 function replaceBlock(text, name, body) {
@@ -215,10 +225,10 @@ function galleryMarkdown(runs) {
     const m = computeMetrics(run);
     const dec = run.collateralDecimals;
     parts.push(`**${run.asset}** (\`${file}\`, fork slot ${run.forkSlot ?? 'not recorded'}): T1 = ${m.t1ShockPct ?? 'not reached'}${m.t1ShockPct != null ? '%' : ''}, T2 = ${m.t2ShockPct ?? 'not reached'}${m.t2ShockPct != null ? '%' : ''}`);
-    parts.push('', '| Shock | Rounds | Stopped because | Debt left (USDC) | Obligation healthy | Bad debt (USDC) |', '| --- | --- | --- | --- | --- | --- |');
+    parts.push('', '| Shock | Rounds | Stopped because | Debt left after profitable rounds (USDC) | Obligation still unhealthy | Bad debt (USDC) |', '| --- | --- | --- | --- | --- | --- |');
     const byShock = new Map((run.shocks ?? []).map((s) => [s.shockPct, s]));
     for (const o of m.outcomes) {
-      parts.push(`| ${o.shockPct}% | ${o.rounds.length} | ${byShock.get(o.shockPct).stopReason ?? 'not recorded'} | ${formatUsdc(o.debtAfterPrefix)} | ${o.healthyAfterPrefix ? 'yes' : 'no'} | ${formatUsdc(o.badDebt)} |`);
+      parts.push(`| ${o.shockPct}% | ${o.rounds.length} | ${byShock.get(o.shockPct).stopReason ?? 'not recorded'} | ${formatUsdc(o.debtAfterPrefix)} | ${o.healthyAfterPrefix ? 'no' : 'yes'} | ${formatUsdc(o.badDebt)} |`);
     }
     parts.push('', '| Shock | Round | Repaid (USDC) | Collateral seized | Sold for (USDC) | Liquidator profit (USDC) | Result | Evidence |', '| --- | --- | --- | --- | --- | --- | --- | --- |');
     for (const s of [...(run.shocks ?? [])].sort((a, b) => a.shockPct - b.shockPct)) {
@@ -228,7 +238,7 @@ function galleryMarkdown(runs) {
       }
       s.rounds.forEach((r, i) => {
         const p = roundProfit(r, 'round');
-        const result = p >= 0n ? 'profitable' : 'unprofitable: the sale returned less than the debt repaid';
+        const result = p >= 0n ? 'profitable' : 'unprofitable: the sale returned less than the repayment plus costs';
         parts.push(`| ${s.shockPct}% | ${i + 1} | ${formatUsdc(r.repaidUsdcAtomic)} | ${formatAtomic(r.collateralSeizedAtomic, dec)} | ${formatUsdc(r.usdcFromSaleAtomic)} | ${formatUsdc(p)} | ${result} | [liquidation](logs/${r.liquidateTx}.log) · [sale](logs/${r.sellTx}.log) |`);
       });
     }
@@ -243,9 +253,12 @@ function main() {
   const results = evaluate(runs, makeLogReader(args.logs), args.claims);
   for (const [id, r] of Object.entries(results)) console.log(`(${id}) ${r.status.padEnd(7)} ${r.detail}`);
   if (!args.check) {
-    writeClaims(results);
+    const table = writeClaims(results);
     const readme = join(ROOT, 'README.md');
-    writeFileSync(readme, replaceBlock(readFileSync(readme, 'utf8'), 'gallery', galleryMarkdown(runs)));
+    let text = readFileSync(readme, 'utf8');
+    text = replaceBlock(text, 'claims', table);
+    text = replaceBlock(text, 'gallery', galleryMarkdown(runs));
+    writeFileSync(readme, text);
     console.log('updated docs/CLAIMS.md and README.md');
   }
   process.exit(Object.values(results).some((r) => r.status === 'fail') ? 1 : 0);
