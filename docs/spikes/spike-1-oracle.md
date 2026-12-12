@@ -1,7 +1,25 @@
 # Spike 1: which account does the TSLAx reserve read its price from?
 
-Status: **account found; the overwrite on the fork is not run yet.**
-Read from Solana mainnet on 2026-12-12 (a Saturday) at slots 480,490,561 to 480,490,726. Nothing here comes from a fork run.
+Status: **answered: yes.** On a Surfpool fork, overwriting Scope entry 338 changes the price the TSLAx reserve stores on refresh. Claim (b) in [CLAIMS.md](../CLAIMS.md) passes.
+
+The account details below were read from Solana mainnet on 2026-12-12 (a Saturday), at slots 480,490,561 to 480,490,726. The fork results are in [Fork run](#fork-run-2026-12-12).
+
+## Fork run (2026-12-12)
+
+Run: `node scripts/spike/oracle-override.mjs --shock 20` on `surfpool start --network mainnet` (Surfpool 1.2.1). The fork was at slot 480,516,489. The script resets the Scope and reserve accounts to mainnet, refreshes once as a baseline, writes the shocked price into entries 338 and 273 with the fork's clock, then refreshes again.
+
+| | Scope entry 338 (USD) | Reserve stored price (USD) | Price checks set after refresh |
+| --- | --- | --- | --- |
+| Baseline, mainnet state | 349.27 | 349.27 | all six |
+| 20% gap written (338 and 273) | 279.416 | **279.416** | all except `HEURISTIC_CHECKED` |
+
+Evidence: `results/tslax.json`; [refresh log](../../logs/3Si5P1HDNJ3be9WphfjU8Q3uU6BosZNux7Wpdb31YpyMabwH3sYVZPVfS3qoD1z9uiM16zzbSLsJHKkyrBJQEXfX.log) (shocked); `logs/oY66vbus….log` (baseline). The log says `Price heuristic check failed token=[TSLAx]: … PriceIsLowerThanHeuristic` and `Token: TSLAx Price: 279.4160`, and the transaction **succeeds**.
+
+**Writing only entry 338 (`--no-twap`)**, in an exploratory run with nothing saved: the refresh also logged `PriceTooDivergentFromTwap`, and `TWAP_CHECKED` was not set. The refresh still succeeded, and `PRICE_LOADED`, `PRICE_AGE_CHECKED` and `PRICE_USAGE_ALLOWED`, the set klend requires for liquidation, were still set. That run started from an already-overwritten price (bug since fixed: the script now resets both accounts first), so its numbers are not quoted. Rerun it if the TWAP behaviour goes in the README.
+
+**Not shown yet:** that a liquidation actually executes with the heuristic flag missing. That is Spike 3 / claim (c).
+
+## Mainnet reads
 
 ## Answer
 
@@ -61,6 +79,6 @@ So on paper, a liquidation should still go through at a price below $300 or more
   - entry 273 starts at byte **15,328**
   - set `exp` = 15, `value` = price × 10^15, and the timestamp and slot to the fork's current clock, or the price-age check fails
 
-## Next step (the rest of Spike 1)
+## Next step
 
-On a Surfpool fork: overwrite entry 338 (and 273) at a 20% gap, send `refresh_reserve` for the TSLAx reserve, read back `liquidity.marketPriceSf`, and save the transaction log. That run fills claim (b) in [CLAIMS.md](../CLAIMS.md). Fallback if the write is rejected: Surfpool's Kamino health overrides, stated in the README.
+Done for Spike 1 (see [Fork run](#fork-run-2026-12-12)). The fallback (Surfpool's Kamino health overrides) is not needed. Next is Spike 2: open a max-LTV position, using the Token-2022 program for TSLAx funding.

@@ -18,9 +18,10 @@ The runner writes one JSON file per asset to `results/` and one log file per tra
   "collateralDecimals": 0,                 // read from the mint; used for display only
   "market": "<Kamino lending market>",
   "reserve": "<TSLAx reserve>",
-  "forkSlot": 0,                           // slot the fork started from
+  "forkSlot": 0,                           // fork slot when the run started (state is copied from mainnet on first read)
   "programs": {
     "klend": "<Kamino lending program id>",
+    "scope": "<Scope oracle program id>",
     "swap": "<program id of the pool the collateral is sold into>"
   },
   "position": {
@@ -36,11 +37,15 @@ The runner writes one JSON file per asset to `results/` and one log file per tra
       "shockPct": 10,
       "oracle": {
         "account": "<oracle account the reserve reads>",
+        "entries": { "price": 338, "twap": 273 }, // Scope entries written (twap null if not written)
         "priceBefore": 0,                  // read before the overwrite
         "priceWritten": 0,                 // what was written
         "priceReadByReserve": 0,           // read back from the reserve after refresh
+        "reserveFlagsAfterRefresh": [],    // price checks the reserve set, e.g. "PRICE_AGE_CHECKED"
         "refreshTx": "<refresh sig>"
       },
+      // Everything below is written by the runner once a position exists. A shock with only
+      // "oracle" (as from scripts/spike/oracle-override.mjs) counts as "not run" for claims (a), (c) to (g).
       "start": {                           // after the shock, before any liquidation
         "debtUsdcAtomic": "0",
         "healthy": false                   // false = liquidatable

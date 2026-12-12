@@ -1,0 +1,36 @@
+{
+  "schema": "undertow/run@1",
+  "asset": "TSLAx",
+  "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+  "collateralDecimals": 8,
+  "market": "5wJeMrUYECGq41fxRESKALVcHnNX26TAWy4W98yULsua",
+  "reserve": "5iTiczqgUegqA3PpoNpotizMbY9n1sRWr3oL6igKvWuf",
+  "forkSlot": 480516489,
+  "programs": {
+    "klend": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+    "scope": "HFn8GnPADiny6XqUoWE8uRPPxb29ikn4yTuPa9MF2fWJ"
+  },
+  "shocks": [
+    {
+      "shockPct": 20,
+      "oracle": {
+        "account": "3t4JZcueEzTbVP6kLxXrL3VpWx45jDer4eqysweBchNH",
+        "entries": {
+          "price": 338,
+          "twap": 273
+        },
+        "priceBefore": 349.27,
+        "priceWritten": 279.416,
+        "priceReadByReserve": 279.416,
+        "reserveFlagsAfterRefresh": [
+          "PRICE_LOADED",
+          "PRICE_AGE_CHECKED",
+          "TWAP_CHECKED",
+          "TWAP_AGE_CHECKED",
+          "PRICE_USAGE_ALLOWED"
+        ],
+        "refreshTx": "3Si5P1HDNJ3be9WphfjU8Q3uU6BosZNux7Wpdb31YpyMabwH3sYVZPVfS3qoD1z9uiM16zzbSLsJHKkyrBJQEXfX"
+      }
+    }
+  ]
+}
