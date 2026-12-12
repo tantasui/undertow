@@ -221,17 +221,37 @@ function replaceBlock(text, name, body) {
 function galleryMarkdown(runs) {
   if (!runs.length) return '_Not run. No results files in `results/` yet._';
   const parts = [];
+  const ALL_FLAGS = ['PRICE_LOADED', 'PRICE_AGE_CHECKED', 'TWAP_CHECKED', 'TWAP_AGE_CHECKED', 'HEURISTIC_CHECKED', 'PRICE_USAGE_ALLOWED'];
   for (const { file, data: run } of runs) {
-    const m = computeMetrics(run);
     const dec = run.collateralDecimals;
-    parts.push(`**${run.asset}** (\`${file}\`, fork slot ${run.forkSlot ?? 'not recorded'}): T1 = ${m.t1ShockPct ?? 'not reached'}${m.t1ShockPct != null ? '%' : ''}, T2 = ${m.t2ShockPct ?? 'not reached'}${m.t2ShockPct != null ? '%' : ''}`);
+    const shocks = [...(run.shocks ?? [])].sort((a, b) => a.shockPct - b.shockPct);
+    parts.push(`**${run.asset}** (\`${file}\`, fork slot ${run.forkSlot ?? 'not recorded'})`);
+
+    const overrides = shocks.filter((s) => s.oracle);
+    if (overrides.length) {
+      parts.push('', 'Oracle overrides:', '', '| Shock | Price before (USD) | Price written (USD) | Price the reserve read (USD) | Price checks that failed | Evidence |', '| --- | --- | --- | --- | --- | --- |');
+      for (const s of overrides) {
+        const o = s.oracle;
+        const failed = o.reserveFlagsAfterRefresh ? ALL_FLAGS.filter((f) => !o.reserveFlagsAfterRefresh.includes(f)).join(', ') || 'none' : 'not recorded';
+        parts.push(`| ${s.shockPct}% | ${o.priceBefore} | ${o.priceWritten} | ${o.priceReadByReserve} | ${failed} | [refresh](logs/${o.refreshTx}.log) |`);
+      }
+    }
+
+    // Liquidation tables only for shocks where a liquidation was set up (they have a start state).
+    const liquidated = shocks.filter((s) => s.start);
+    if (!liquidated.length) {
+      parts.push('', '_Liquidation: not run._', '');
+      continue;
+    }
+    const m = computeMetrics({ ...run, shocks: liquidated });
+    parts.push('', `T1 = ${m.t1ShockPct ?? 'not reached'}${m.t1ShockPct != null ? '%' : ''}, T2 = ${m.t2ShockPct ?? 'not reached'}${m.t2ShockPct != null ? '%' : ''}`);
     parts.push('', '| Shock | Rounds | Stopped because | Debt left after profitable rounds (USDC) | Obligation still unhealthy | Bad debt (USDC) |', '| --- | --- | --- | --- | --- | --- |');
-    const byShock = new Map((run.shocks ?? []).map((s) => [s.shockPct, s]));
+    const byShock = new Map(liquidated.map((s) => [s.shockPct, s]));
     for (const o of m.outcomes) {
       parts.push(`| ${o.shockPct}% | ${o.rounds.length} | ${byShock.get(o.shockPct).stopReason ?? 'not recorded'} | ${formatUsdc(o.debtAfterPrefix)} | ${o.healthyAfterPrefix ? 'no' : 'yes'} | ${formatUsdc(o.badDebt)} |`);
     }
     parts.push('', '| Shock | Round | Repaid (USDC) | Collateral seized | Sold for (USDC) | Liquidator profit (USDC) | Result | Evidence |', '| --- | --- | --- | --- | --- | --- | --- | --- |');
-    for (const s of [...(run.shocks ?? [])].sort((a, b) => a.shockPct - b.shockPct)) {
+    for (const s of liquidated) {
       if (!(s.rounds ?? []).length) {
         parts.push(`| ${s.shockPct}% | none | | | | | no liquidation attempted: ${s.stopReason ?? 'reason not recorded'} | |`);
         continue;

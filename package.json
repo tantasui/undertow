@@ -11,5 +11,8 @@
     "verify": "node scripts/verify.mjs",
     "test": "node --test \"test/**/*.test.mjs\"",
     "scan:keys": "sh scripts/scan-keys.sh"
+  },
+  "dependencies": {
+    "@solana/web3.js": "^1.99.0"
   }
 }
