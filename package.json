@@ -5,11 +5,11 @@
   "description": "Runs real Kamino liquidations on a Surfpool fork of Solana mainnet and reports where tokenized-stock collateral stops being recoverable.",
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "scripts": {
     "verify": "node scripts/verify.mjs",
-    "test": "node --test test/",
+    "test": "node --test \"test/**/*.test.mjs\"",
     "scan:keys": "sh scripts/scan-keys.sh"
   }
 }

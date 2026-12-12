@@ -1,0 +1,55 @@
+{
+  "schema": "undertow/run@1",
+  "_note": "MADE-UP NUMBERS for npm test only. Not a result. Real runs live in results/.",
+  "asset": "SYNTHETIC",
+  "mint": "SYNTHETIC_MINT",
+  "collateralDecimals": 6,
+  "market": "SYNTHETIC_MARKET",
+  "reserve": "SYNTHETIC_RESERVE",
+  "forkSlot": 1,
+  "programs": { "klend": "SYNTHETIC_KLEND", "swap": "SYNTHETIC_SWAP" },
+  "position": {
+    "obligation": "SYNTHETIC_OBLIGATION",
+    "maxLtvPct": 50,
+    "ltvPctAfterBorrow": 49.8,
+    "collateralAtomic": "5000000",
+    "debtUsdcAtomic": "1000000000",
+    "txs": ["SYN-deposit", "SYN-borrow"]
+  },
+  "shocks": [
+    {
+      "shockPct": 5,
+      "oracle": { "account": "SYNTHETIC_ORACLE", "priceBefore": 400, "priceWritten": 380, "priceReadByReserve": 380, "refreshTx": "SYN-refresh-5" },
+      "start": { "debtUsdcAtomic": "1000000000", "healthy": false },
+      "rounds": [
+        { "liquidateTx": "SYN-liq-5-1", "sellTx": "SYN-sell-5-1", "pool": "SYNTHETIC_POOL", "repaidUsdcAtomic": "250000000", "collateralSeizedAtomic": "700000", "usdcFromSaleAtomic": "262000000", "otherCostsUsdcAtomic": "0", "debtAfterUsdcAtomic": "750000000", "healthyAfter": true }
+      ],
+      "stopReason": "healthy"
+    },
+    {
+      "shockPct": 10,
+      "oracle": { "account": "SYNTHETIC_ORACLE", "priceBefore": 400, "priceWritten": 360, "priceReadByReserve": 360, "refreshTx": "SYN-refresh-10" },
+      "start": { "debtUsdcAtomic": "1000000000", "healthy": false },
+      "rounds": [
+        { "liquidateTx": "SYN-liq-10-1", "sellTx": "SYN-sell-10-1", "pool": "SYNTHETIC_POOL", "repaidUsdcAtomic": "250000000", "collateralSeizedAtomic": "740000", "usdcFromSaleAtomic": "258000000", "otherCostsUsdcAtomic": "0", "debtAfterUsdcAtomic": "750000000", "healthyAfter": false },
+        { "liquidateTx": "SYN-liq-10-2", "sellTx": "SYN-sell-10-2", "pool": "SYNTHETIC_POOL", "repaidUsdcAtomic": "187500000", "collateralSeizedAtomic": "560000", "usdcFromSaleAtomic": "190000000", "otherCostsUsdcAtomic": "0", "debtAfterUsdcAtomic": "562500000", "healthyAfter": true }
+      ],
+      "stopReason": "healthy"
+    },
+    {
+      "shockPct": 20,
+      "oracle": { "account": "SYNTHETIC_ORACLE", "priceBefore": 400, "priceWritten": 320, "priceReadByReserve": 320, "refreshTx": "SYN-refresh-20" },
+      "start": { "debtUsdcAtomic": "1000000000", "healthy": false },
+      "rounds": [
+        { "liquidateTx": "SYN-liq-20-1", "sellTx": "SYN-sell-20-1", "pool": "SYNTHETIC_POOL", "repaidUsdcAtomic": "250000000", "collateralSeizedAtomic": "830000", "usdcFromSaleAtomic": "255000000", "otherCostsUsdcAtomic": "0", "debtAfterUsdcAtomic": "750000000", "healthyAfter": false },
+        { "liquidateTx": "SYN-liq-20-2", "sellTx": "SYN-sell-20-2", "pool": "SYNTHETIC_POOL", "repaidUsdcAtomic": "187500000", "collateralSeizedAtomic": "620000", "usdcFromSaleAtomic": "180000000", "otherCostsUsdcAtomic": "0", "debtAfterUsdcAtomic": "562500000", "healthyAfter": false }
+      ],
+      "stopReason": "unprofitable"
+    }
+  ],
+  "reported": {
+    "t1ShockPct": 20,
+    "t2ShockPct": 20,
+    "badDebtUsdcAtomic": { "5": "0", "10": "0", "20": "750000000" }
+  }
+}
