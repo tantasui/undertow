@@ -1,0 +1,34 @@
+Program ComputeBudget111111111111111111111111111111 invoke [1]
+Program ComputeBudget111111111111111111111111111111 success
+Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]
+Program log: Instruction: RefreshReserve
+Program log: Price heuristic check failed token=[TSLAx]: AnchorError(AnchorError { error_name: "PriceIsLowerThanHeuristic", error_code_number: 6046, error_msg: "Price lower than allowed by heuristic", error_origin: Some(Source(Source { filename: "programs/klend/src/utils/prices/checks.rs", line: 177 })), compared_values: None })
+Program log: Token: TSLAx Price: 293.3868
+Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 47168 of 999850 compute units
+Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success
+Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]
+Program log: Instruction: RefreshReserve
+Program log: Token: USDC Price: 0.9999
+Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 21226 of 952682 compute units
+Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success
+Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]
+Program log: Instruction: RefreshObligationFarmsForReserve
+Program log: RefreshObligationFarmsForReserve Debt
+Program log: RefreshObligationFarmsForReserve amount 19173766921 slot 481097118
+Program FarmsPZpWu9i7Kky8tPN37rs2TpmMrAZrC7S7vJa91Hr invoke [2]
+Program log: Instruction: SetStakeDelegated
+Program log: SetStakeDelegated: prev:19173766814 -> new:19173766921 ts:1797190822
+Program log: farm_operations::refresh_global_rewards ts=1797190822
+Program log: time_passed=25779495 reward_type=Proportional cumulative_amt=0 decimal_adjusted_amt=0 oracle_adjusted_amt=0 
+Program log: farm_operations::user_refresh_reward reward_index 0 Global stake 5625538960410 User stake 19173766814 prev_reward_tally 28302642329363961374684558 rpt 1476112784927497
+Program log: farm_operations::user_refresh_reward reward 0, new_reward_tally (scaled) 28302642329363961374684558
+Program FarmsPZpWu9i7Kky8tPN37rs2TpmMrAZrC7S7vJa91Hr consumed 13481 of 918362 compute units
+Program FarmsPZpWu9i7Kky8tPN37rs2TpmMrAZrC7S7vJa91Hr success
+Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 27237 of 931456 compute units
+Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success
+Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]
+Program log: Instruction: RefreshObligation
+Program log: Borrow: USDC amount: 19173766975.3192 value: 19171.4305 value_bf: 19171.4305
+Program log: Deposit: TSLAx amount: 9999999999.5724 value: 29338.6800
+Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 31434 of 904219 compute units
+Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success

@@ -1,0 +1,26 @@
+Program ComputeBudget111111111111111111111111111111 invoke [1]
+Program ComputeBudget111111111111111111111111111111 success
+Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]
+Program log: Instruction: RefreshReserve
+Program log: Price heuristic check failed token=[TSLAx]: AnchorError(AnchorError { error_name: "PriceIsLowerThanHeuristic", error_code_number: 6046, error_msg: "Price lower than allowed by heuristic", error_origin: Some(Source(Source { filename: "programs/klend/src/utils/prices/checks.rs", line: 177 })), compared_values: None })
+Program log: Token: TSLAx Price: 244.4890
+Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 48922 of 999850 compute units
+Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success
+Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]
+Program log: Instruction: RefreshReserve
+Program log: Token: USDC Price: 0.9999
+Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 22167 of 950928 compute units
+Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success
+Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]
+Program log: Instruction: RefreshObligationFarmsForReserve
+Program log: RefreshObligationFarmsForReserve Debt
+Program log: RefreshObligationFarmsForReserve amount 12271332590 slot 481098603
+Program log: Farm stake is unchanged, skipping update
+Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 9925 of 928761 compute units
+Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success
+Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]
+Program log: Instruction: RefreshObligation
+Program log: Borrow: USDC amount: 12271332693.2727 value: 12269.7166 value_bf: 12269.7166
+Program log: Deposit: TSLAx amount: 6894794045.8946 value: 16857.0130
+Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 31589 of 918836 compute units
+Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success

@@ -1,0 +1,25 @@
+Program ComputeBudget111111111111111111111111111111 invoke [1]
+Program ComputeBudget111111111111111111111111111111 success
+Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]
+Program log: Instruction: RefreshReserve
+Program log: Token: TSLAx Price: 349.2700
+Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 24795 of 999850 compute units
+Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success
+Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]
+Program log: Instruction: RefreshReserve
+Program log: Token: USDC Price: 0.9999
+Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 21634 of 975055 compute units
+Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success
+Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]
+Program log: Instruction: RefreshObligationFarmsForReserve
+Program log: RefreshObligationFarmsForReserve Debt
+Program log: RefreshObligationFarmsForReserve amount 19173955508 slot 481098524
+Program log: Farm stake is unchanged, skipping update
+Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 9925 of 953421 compute units
+Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success
+Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]
+Program log: Instruction: RefreshObligation
+Program log: Borrow: USDC amount: 19173955615.5474 value: 19171.4304 value_bf: 19171.4304
+Program log: Deposit: TSLAx amount: 9999999999.3712 value: 34927.0000
+Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 31442 of 943496 compute units
+Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success

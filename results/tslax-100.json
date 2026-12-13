@@ -6,7 +6,7 @@
   "collateralDecimals": 8,
   "market": "5wJeMrUYECGq41fxRESKALVcHnNX26TAWy4W98yULsua",
   "reserve": "5iTiczqgUegqA3PpoNpotizMbY9n1sRWr3oL6igKvWuf",
-  "forkSlot": 481077314,
+  "forkSlot": 481097075,
   "programs": {
     "klend": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
     "scope": "HFn8GnPADiny6XqUoWE8uRPPxb29ikn4yTuPa9MF2fWJ",
@@ -22,35 +22,36 @@
       "shockPct": 16,
       "rounds": [
         {
-          "liquidateTx": "3jitHqQ7kQkScPk7GkAXA7JaC3zULywcd8aiJXJANBz5FWmNQvy7y9WHZYhMdvcxA9gRUF64WJmh8LtwA4NV4412",
-          "sellTx": "2U7C3ekeJMFK4BojCaNTWmaPXM9bxWW6mt9Hc4hpVK1sFpuAZfMHnrvVyDUvZm4ACKC1XLmSvxr47hphPSJnWBZb",
+          "liquidateTx": "4awWXtQ3DUGgTR2Zih75jcRK8AtHyyiEnvAbd7j8caFXE3is62yyFFoN8MC54Ad5MkFauL924dbeX9RsEQbneh2F",
+          "sellTx": "U2YvwBCtSFQPdiWroWFaSh6Jc7G5FYR7bLWskv3cmyW3RFfXPfyJxjhijLhH6yVF7aXtQEjNQqFuZMZjPGeM9Gp",
           "pool": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
-          "repaidUsdcAtomic": "3834728667",
-          "collateralSeizedAtomic": "1339577501",
-          "usdcFromSaleAtomic": "3919976532",
+          "repaidUsdcAtomic": "3834753600",
+          "collateralSeizedAtomic": "1339577462",
+          "usdcFromSaleAtomic": "3919976418",
           "otherCostsUsdcAtomic": "0",
-          "debtAfterUsdcAtomic": "15338914881",
+          "debtAfterUsdcAtomic": "15339014569",
           "healthyAfter": true,
-          "ltvPctAfter": 60.5907643,
+          "ltvPctAfter": 60.5907621,
+          "collateralValueUsdAfter": 25312.67938826115,
           "poolPriceBeforeUsd": 293.3868,
-          "poolPriceAfterUsd": 292.4553592438919
+          "poolPriceAfterUsd": 292.4553592709771
         }
       ],
-      "forkSlot": 481077314,
+      "forkSlot": 481097075,
       "collateralAtomic": "10000000000",
       "position": {
-        "obligation": "7CsUmZDyG9oC7SA5UvmnwruqyQhdiMA4Jew1HNYB5MDk",
-        "owner": "FwHKiiBXj1kpD7Gmm9g5rNzYQ3zbtyMa6qdS7Loxu6P1",
+        "obligation": "GkckuPt66CTuGNn3Jn7DEoGcDhkhdYddSZv4k3wDQq1T",
+        "owner": "DxFnGWQhhoaxN4voGTfgXYGNpPk2xZAwJ8Zq6BCzGJGj",
         "maxLtvPct": 55,
-        "ltvPctAfterBorrow": 54.8900009,
+        "ltvPctAfterBorrow": 54.8900003,
         "collateralAtomic": "10000000000",
-        "debtUsdcAtomic": "19173641921",
+        "debtUsdcAtomic": "19173766922",
         "txs": [
-          "3bpVLGUmrXLpJ4iNj7tEnw3vhsXbAGxhUAbMPVS9X4C1phvowDpyEpXz4iWj3GLCBcetjPtExC7wCd3dJLoWJLz1",
-          "5URiXmZLc655TxRrzKpGkb2AzAyg7QyCa2Tp6G7Kgu6dVRUasQqNCkuQ256F5JNheJySFHBMJBEE8ipy31PFkQLe",
-          "25NEmBGAFj6bZZ2YgBDSRnhveD2VYh1Q9H4WzETnyHqYhHGrLWGZC8LevAbuZacBhh7WFvzVCc6RWKvF6LdD9yVA",
-          "ykk47jiGnHMsmsxndAwBo5v8u3QYimWUC3TWEbgvYb6U8d6oApjQbbn6jfRrYCRdjk2oMoTZ5MKYqLgpwA7drsn",
-          "67kyGiuZppvkXeybxQiPyzEreAm2sDFQwvsQUrNswv8dVVDaY3mcwcbR3rcVc53VCH1FXs2h1PamMaqnE7wcwxuY"
+          "4Fou4YF1rRuHw6FuF5FaVv9NFQKqkChYf6SMdG8MrhBJMiVaL6kjRxycDaq63gKGzdwidXx6jLVMzZWbqDfatEG1",
+          "2XfUPwD29mGJRMtkfZL91tmdmDngPWzc6b6Wg4tyWTNkJrNFbb8Fv73q9FHribcfzs4Q47t87j9hHKfm7TuxKvZQ",
+          "5GvDyJW7FZo15imfjvbegzjYFNXDQVQ5FRN3L9bBdk66sfnipynewMkDMQ3erc5VnZqQCWTyFrpYhEtWK78ejr76",
+          "4tmsbstPs1J5vTokDxRtEKQ5P4qqvAiqp9YQcQpujhcgjTdPjy9maSJmB1CvPQKRbcFssHqPsLzPGpGUAoPWf1aM",
+          "d5wj3xd8n5biXFkoi6C4seqTiQJqJeVSDWFjCUfN44LM2uQQfHsuA1s8Db8qXQz8km4you48EUKbYXAPKbhvvJu"
         ]
       },
       "oracle": {
@@ -69,25 +70,26 @@
           "TWAP_AGE_CHECKED",
           "PRICE_USAGE_ALLOWED"
         ],
-        "refreshTx": "2ZjwHYsYpUnpuG1Lsrd3btrXuFpCkHDr55oyArKMx12JUvNfsJp5zE1yPFBGVLLByZG1M6drFLNaDkgWZea4dixQ"
+        "refreshTx": "2Z4qTai8vpGZ92hCY8GUeuqrJeR2k1EtDiH2A81wvGe4iwC1vQm7r7cMXVdruHAyUn4oatz4GtKYaQQMNbZkv6Fw"
       },
       "start": {
-        "debtUsdcAtomic": "19173642030",
+        "debtUsdcAtomic": "19173766976",
         "healthy": false,
-        "ltvPct": 65.3452395
+        "ltvPct": 65.3452386,
+        "collateralValueUsd": 29338.679998745385
       },
       "poolAlignment": {
         "pool": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
         "targetPriceUsd": 293.3868,
-        "priceBeforeUsd": 352.2548629568719,
+        "priceBeforeUsd": 352.1700368618482,
         "priceAfterUsd": 293.3868,
-        "tslaxSoldAtomic": "107010853227",
-        "usdcReceivedAtomic": "346990940511",
+        "tslaxSoldAtomic": "106794932965",
+        "usdcReceivedAtomic": "346231202979",
         "txs": [
-          "2k5fQHBLZc9tPDLd5g5tQavefv8dtkmfnfU7L48K13AYi2uxosrqRY8rZ6xPTL8ZBk8kTGJjTxAVnGNqZ5rktQLo",
-          "35gjG1tsg7uApFaTtJpr8rEuib5cBqgAAWMKTPnRmjBrosv5j8S3XMaHw6GW92AP1zGST25FrnjW54QU1s8xY1JE",
-          "aynZMm3yapt9ndkJYBxxiTcfRyAfLzhg7xSyU7zumbNFrhWkYxqtqDqjYPUWCw5oB3xd5taZxJXDnFd21GHQn6K",
-          "jDcPfmCKUkzVxEeNatfHdWn3YCyKA5wqpHhGhXVoBAsymGy7WELrN2roSSwyryuw3hqkwc4gqVJ28er2HJ3JEL5"
+          "2zm8YnQpEcveg2yLRgQRon1YfpDEpqWdTHiorH5F24zWPoFHxVBUExRDsDoJLehNnHgmbBqZ5PCS9tDVZ1wiPkdG",
+          "4eCFWt6ZqNimDEdCxAYKS9L6Lu49G7gXwqMjhVN9FWPGqDaxm17qQtRV7fyR4wMDYKuiPQ1KT4KxCdGtcceUKiLW",
+          "3Nq5URfvuPxATazZp1oLh3JPxwBf5hb9mVHBvfvAH2F8UKehdraUAy2BJTd5TXk41jsFxMSA191FimcNuhcERwTc",
+          "4R3Wxfr3KLy5Q3xFHq9bUm8HnJKhKQ7tSbCqaZTkA8HA2zcCVi9s26CQb9zMu1WvbsdRSzDVBbfN6pazD8CVzT1N"
         ]
       },
       "stopReason": "healthy"
@@ -96,35 +98,36 @@
       "shockPct": 18,
       "rounds": [
         {
-          "liquidateTx": "25tke8d47dTEZiTATYgETj2QHnQNaGjjZ4GdX3VWKSoREH4BJ5mHxQgVw7rmKv58Rv8cbBEueWG4qAyMa2eEu1Aj",
-          "sellTx": "2twNhqqVuLXuoTfXCgGYMXbkdAsrPZErhRMQ4A1kvS7c8s68kwEBmvP9sqbXUqZGYbm9VuB4x7HBHH8NoT55mHxs",
+          "liquidateTx": "3iyjXdm8poWidZyADbWmD4dgrQcaKVbwJpnadPacWrinWwZMnPhCea21sC81yNrHbxEE7azfyEaHjaC2SW9aEGmZ",
+          "sellTx": "3kv1nL8Wf83ktye9QcXU14nEKQShnLjzJrvCSWAj7ZXnEK94GuJwyyE9KpZk9VeiXojn1VtSvP5NdyLxMoCaFi8K",
           "pool": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
-          "repaidUsdcAtomic": "3834693992",
-          "collateralSeizedAtomic": "1372250108",
-          "usdcFromSaleAtomic": "3919706268",
+          "repaidUsdcAtomic": "3834761966",
+          "collateralSeizedAtomic": "1372250099",
+          "usdcFromSaleAtomic": "3919706242",
           "otherCostsUsdcAtomic": "0",
-          "debtAfterUsdcAtomic": "15338776182",
+          "debtAfterUsdcAtomic": "15339048117",
           "healthyAfter": true,
-          "ltvPctAfter": 62.3103065,
+          "ltvPctAfter": 62.3103062,
+          "collateralValueUsdAfter": 24614.13934395357,
           "poolPriceBeforeUsd": 286.4014,
-          "poolPriceAfterUsd": 285.4528524798559
+          "poolPriceAfterUsd": 285.45285248606774
         }
       ],
-      "forkSlot": 481077732,
+      "forkSlot": 481097184,
       "collateralAtomic": "10000000000",
       "position": {
-        "obligation": "HUDCaMTGb5xJfUnBUixvYtGcT6pjXS52YCxiACtofPEE",
-        "owner": "8GF5YohBVNQY1byMErM6a5MKUKyRCAecNxoogRfKVkMF",
+        "obligation": "7MLxxeDQeMeaoEwyjfJozH4dH4R5uYPfKbkcNJsSDg2T",
+        "owner": "62ArpCJaq28An7pqkWd2nURZSp2DdE2wZ3Ug93wz8Zfb",
         "maxLtvPct": 55,
-        "ltvPctAfterBorrow": 54.8900004,
+        "ltvPctAfterBorrow": 54.8900003,
         "collateralAtomic": "10000000000",
-        "debtUsdcAtomic": "19173468601",
+        "debtUsdcAtomic": "19173808535",
         "txs": [
-          "3Z2s2tkNFoQQKBHixNmWBiDdxJ2JT3doGv9fJsgjfATGuXXLNGyfYDfxZ7TAHYpwA7PFECMSkKYGR9ECx23FGBQo",
-          "48PrETXLrqm2EYU6TLxuwLNDJxmEJRhWSXzhxEs7w4Dpxs4U2qA2LAmHC2ZcUZAdHwdu82zEi7GRR4AR1q9Ww4V9",
-          "41cthNpqLSrohJT7sThxJphaL5ZPwyiPQGaw67WUtZ9Dz4YogiFCNPcXGhFNcHRFAcdWzb83XwH1PMvyz2YcXpwq",
-          "3MnzbyGpap1Cr9QQEqZe1tSwz4WWMkEu7uQ6skWu6uSwQ29qNZULDyM6brxTuYNyLXXBiEWxgQKu9UewUvoMsFGU",
-          "65E3VWcxC6gpsk1T2WTe3cXdNztKFbAEHRph8Qy2uQ3nSRn7gR9c4nLhRGfRQ49kVRCFd6cbi85Gfs3XAM94RyyB"
+          "2Y7Hr9WGQgew7DUjsCWMK9ZNVV5oh3nesSRUBycnGro4Xq9fayvS1JFpwWHcCTwXWa8NDgmN3UMWEfNVBb33HQVL",
+          "5rgEDXvH48u8im9TsyDdKvBcGnT4mRbCFWA6GoS5jsuBwrmS7nooQhrDi8N9XR47VviUnMCuDX1wDRptyMQPoUnS",
+          "eMV3tZWLiqtQGVgzeVSFXWMZEq5gU1RPhnroYR7LBzqDE9YfY1M6e1yn8nyUtksd2dNhpxXhV1xakuhPep6nzmH",
+          "52jAQkKtwN5eqryzuzguXqfAVBuSRCaH44wccD8CVKnuvMFenM1c3bVuLzozeNWCqwdQGq8FiPNugHHeUWfcVFTP",
+          "mpD4xcWQqKvaUKQbhvy7nHxbZbD3K1HVzPHdNmwHrjjjYP7A1AkExBeT8jjdSJHLe2c2NBnzLWfuLCG6XoAVFBZ"
         ]
       },
       "oracle": {
@@ -143,26 +146,27 @@
           "TWAP_AGE_CHECKED",
           "PRICE_USAGE_ALLOWED"
         ],
-        "refreshTx": "3icAq4EdewdHeRQS4LYVqZfu2WV2MF1tBqhFCiQwM7xKdC7YHBZra4DjUmnKvKrLsJaLHf6ybEiBCz14Fj5fCTwF"
+        "refreshTx": "4n4Rsd7eu1dBqSeEYZmSR5fgWHniaqkaTjZRDj9pTbNyZZjsDNs2bn11ZRjq3u1pVpbKxMbRnuMWB4ZUUBahqa4L"
       },
       "start": {
-        "debtUsdcAtomic": "19173468710",
+        "debtUsdcAtomic": "19173808643",
         "healthy": false,
-        "ltvPct": 66.9390253
+        "ltvPct": 66.9390251,
+        "collateralValueUsd": 28640.139999492138
       },
       "poolAlignment": {
         "pool": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
         "targetPriceUsd": 286.4014,
-        "priceBeforeUsd": 352.024899798511,
+        "priceBeforeUsd": 352.1700368618482,
         "priceAfterUsd": 286.4014,
-        "tslaxSoldAtomic": "116544980689",
-        "usdcReceivedAtomic": "374278047656",
+        "tslaxSoldAtomic": "116860581751",
+        "usdcReceivedAtomic": "375388160412",
         "txs": [
-          "3Ng17cCsuVaqsMkKWwGxWdDYgMRrS2tj3Kn3VFdft26PJXar4jfmCcMSqEiiSf2XQ3EkNkU5fsGAVWJ9JUzws5Ze",
-          "93AhekNTJ54JCGvffV4KX6f8YmrhgQvGsyEL2D8VdEn69SjtkKnDgGedCpH2LLSm6dCMW5AaBpz2CtCAPWtmCB4",
-          "2rXrorh4uCD59WzLfNbE92Nc5KDhRrYcQwdgd4vqkDygRWRzzCXjy3eiEo5t3zkQS9MqsZWTdRCGs5bFSxJqv3t3",
-          "4rL7NFNTLpT11pKi8Ey7wie2Kdq7nvkeQXsMiUPcYR1o7qeduYADxrTSCHPDe4aKj4x35gPEMWj3ZE9XLaBMhZcQ",
-          "SMsrqz5dZNBAhX2PPreegXNX8UvyK7GG4DTvU39Z4Er4JW72ta151aQqsvpUxSvu8qsgA8mipozWHU9RawYGGxq"
+          "64Tet4aaCBM54bvmMyotNkCYCVFmhnaEPK3biGURnuVMvsdVsGG9H9NC5TDnDoWRoaXdfs3wZ9x2Q3aXjXD1n4Vu",
+          "5LgbspJY6RoxH4Bvcx4FYyUPHGEcy7QEAk6ZoxNLgvkNTQ3Vi6G1xtJCdhg7n8rTqywP9L6CfpiyAL9mUVFCXmYo",
+          "3s4v3ba8tTuEKZexHyV6RGDaAPXw1vjegab8acotPX7rReu4upwjhR8xkRFBm34MAhYLbVgL62gut7XRSJgDATvK",
+          "2krkCq1vJSE9CEsRExUeCYqNnzyue3oQVxo6Fz3b6NGMtmzEFvro3PS97Z6WHmMveSkHJPBNtgHfnGZKXvU6hgSj",
+          "3JvHC6e2rSZvw2fuEPCQFGsQqGFRHFsLW1HUpRBt8NBr7BgLTJuypAyAJjhThTSHPn7LQunyh3TmS2fPYuTwWZbp"
         ]
       },
       "stopReason": "healthy"
@@ -171,35 +175,36 @@
       "shockPct": 20,
       "rounds": [
         {
-          "liquidateTx": "3Ns13tWf14cNXJsLQNtvugEKNDRxnQYSWKp8tMdA1YRSpy5ZbCFU8PLqkYcUrircmpo7oc7A7z5mtTbefSEgtkn3",
-          "sellTx": "4Ykgkgw5uQTs9nQNQtYUQMGFDobnKxq2dVtf5xgJ88uYXCbZLved7TbDPqEhrJmmsjiTPHMffXS5nh1Q79p6ebSV",
+          "liquidateTx": "2UDXHsVpws4HKBdUZdmPWc4mRBtbBySUG2A5L9AxWr5XbaJjRK6Lwfws3qKU5FutcYd2HhMM972E7S1snAeYzmTw",
+          "sellTx": "MACbxv4XWZtqZzthkRgcCDviaUSYoKWgkyRm4NDYZd546dKRn2JoUJnhuV3uGUwTLsL54F7q7Xcsb39gSVcQYWK",
           "pool": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
-          "repaidUsdcAtomic": "3834694162",
-          "collateralSeizedAtomic": "1406556353",
-          "usdcFromSaleAtomic": "3919613993",
+          "repaidUsdcAtomic": "3834762127",
+          "collateralSeizedAtomic": "1406556410",
+          "usdcFromSaleAtomic": "3919614149",
           "otherCostsUsdcAtomic": "0",
-          "debtAfterUsdcAtomic": "15338776992",
+          "debtAfterUsdcAtomic": "15339048719",
           "healthyAfter": true,
-          "ltvPctAfter": 64.1303004,
+          "ltvPctAfter": 64.130303,
+          "collateralValueUsdAfter": 23915.599174164094,
           "poolPriceBeforeUsd": 279.416,
-          "poolPriceAfterUsd": 278.47721780440963
+          "poolPriceAfterUsd": 278.4772177670777
         }
       ],
-      "forkSlot": 481077888,
+      "forkSlot": 481098126,
       "collateralAtomic": "10000000000",
       "position": {
-        "obligation": "HeoiXVz2nDF37TT5gheZZF35AW1R1EMfZ3C2kCMTZKSQ",
-        "owner": "ERUvaE38qm6CjUT5iBp7iWgng9nELqRtzET1rwecfMs1",
+        "obligation": "3coQ33sda6VcN7Jepp1Eta7LqrFM5hWAuuAVSyTqMq28",
+        "owner": "CvFPUwdZaboSu7WoQr5tUt7sHK3aQtoJuB9PbGBkahMx",
         "maxLtvPct": 55,
-        "ltvPctAfterBorrow": 54.8900004,
+        "ltvPctAfterBorrow": 54.8900003,
         "collateralAtomic": "10000000000",
-        "debtUsdcAtomic": "19173469560",
+        "debtUsdcAtomic": "19173808534",
         "txs": [
-          "2TncM64z6jWgExmAaMo1FAgx86pC9AMqPzjc7d1j9gR7eteFnmhPbSdvYXA5VGacWoYaLVnpGkpxPBZLGjv11dg9",
-          "4xwgaD8MdmSPZFFxSBFE4y1FQGpW8mWnidLKJCod5tgr3iGPsnT8fmfsHDSjPqWh37wm68g5NTrcutscg9DVBmM8",
-          "2t8DxB7JkvFHhut4R3DD6VAM2XoFnDEJVXLMaWzxGDjwD6Tvvjmq5h5gD7Q8TBFV6LkKa112e824Y5JH7gn1SUik",
-          "4K7foN2i6vhDHDhG2i8sXUuGcS7CD9BMxTWGoTUbDqaGtTHv7T5ShSybNdatVnWUmR7pY88mm5vo1zAQH3EBDFuf",
-          "UPEJMumafJPo6CnwdGZgaLPbt7wrH5fwNPrZsDYhfq64derXikhQUhmd32R8Ynnm96fEmzXCHJKuArdo7ywjS5q"
+          "cpEzNVWqo7ubs2L4tVELUrwCzRtE9kjzb9fp4hksc8HnTHDcTBxbG4FGKqpkBgzpg2pearGKdTrxraM4AbeLAVk",
+          "4KBS1js16nv965hqG8yWLzADaff2um5bkd7TtTQsYD6ZgnKdtsGViV4yBxH2xMC5xhRmZgpnzvBiXxqe7g9hrCop",
+          "4jBEFKyoHgGC9QeXAGqZJWsHS2gmKAThf2EAfAGad9UPWEBwMJzquSw5mGFV26kuyu1mFhj6yC8EBW2TkQ9rJNr4",
+          "4FZAojiHExpUcF4JpvtLAczqgt5CvXoa4TgqbcnjnKmxMWKtrWR1XHVc4bHdX3KgDoMZXXnVAysQbJr6iMAej7Ae",
+          "5XnSprpXTNPo1WUjpb2iF6g7D7EAY4rcUk5i1eN2TJCLHrPD8PmkS4XtzMVseMWBewKF5eAT7enkJFcXoaK3p7Kd"
         ]
       },
       "oracle": {
@@ -218,26 +223,27 @@
           "TWAP_AGE_CHECKED",
           "PRICE_USAGE_ALLOWED"
         ],
-        "refreshTx": "xfPESJzdL8PNcKMXRz2PmpaMANR3snrJuWptdcDQR7E4WeuAPnRiUuJWxeid2tRnyUeW8Nup2e33oSjGPSdSYT7"
+        "refreshTx": "2aRdvmVoaThwWjngfDPznKv3e6sGKXJP7vfjTDcQpBi3WQwrbeYFUKPc3jzY1nQVz8P9w6Qx6wdtpFS6guqLQC6P"
       },
       "start": {
-        "debtUsdcAtomic": "19173469669",
+        "debtUsdcAtomic": "19173808695",
         "healthy": false,
-        "ltvPct": 68.6125009
+        "ltvPct": 68.6125009,
+        "collateralValueUsd": 27941.599999073314
       },
       "poolAlignment": {
         "pool": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
         "targetPriceUsd": 279.416,
-        "priceBeforeUsd": 352.024899798511,
+        "priceBeforeUsd": 352.1700368618482,
         "priceAfterUsd": 279.416,
-        "tslaxSoldAtomic": "126813047123",
-        "usdcReceivedAtomic": "403296058679",
+        "tslaxSoldAtomic": "127128648185",
+        "usdcReceivedAtomic": "404406171435",
         "txs": [
-          "rZyLiATYf7Hk3egAHyEB9t5jZjCkEfdkgGuMEHS1rKV2fGxp7rKxQpPRmYDCs68ScUNZzYfF6R291XM2CeerRna",
-          "2r5yfSt33ibDodwb7PbFzpak736BdDSmBT7QDQ4Zcfn85uPXihVrAXYHxG1KTaBcHzQc1pcaUgEV8Y8pWidnxzV2",
-          "2A4fsauhrdRLyMYbLGLMw2KYkzz5VLN5BSNRL5nYxjGy5QRPkDQj53hnecsTztp5C2Moq72wDFGvYRb1iXc8X94y",
-          "2ukuMncypsjDBTdXgtwfiTSXbNREkwix1C4Gp9oQmdYQkTcDagYVbhgr8SybH7Q2KK5yoofPGqkQW7YwkY1Bgbw9",
-          "L6ivTfQxae46YAcZML5fHCwghdjisvyt9BA6ciamHmcndcQD4rK2HdkeFYadkobt3pJWTF4pdSm95BvEKpWs9J8"
+          "42zYJZcsPQYzDe2yo9X7S9eCBvHBbC1PgZeFGWHKgQGWTazoNudntV6mND7zkZK1HqBUmzckCQzKkdZMPHYdZRgw",
+          "8wLkWWkXjCW4JMMxoMZ8ed62BoP7WU9g98d3cPhvcS9yuuT6eABgfJR1uBY47YJ3HiThkT8xfAgzZhpaMmGVsp9",
+          "2HvTg47XH9K7uKuWKa3XKnanjBa2L8qypVmf8sUrrVC2YpAKwpNg8exuCsMEjb1wQPAgbEid3euFawRBLtzz8u6B",
+          "2LfaELk3hMVdEgrHQhVBaG9PuBLF9tMZvPJsnycA2vXAFjVdGGvBeLYSi8WEQbtAeHH3zJVJddocjh2QR58gywXK",
+          "47LXSECwy4MERyYwaaSeZUouv9RooKB7WYLznEHQQmFYKj5hi451729P1AAs7DW4apBUodhSNLRUdQaoEBtVaMG6"
         ]
       },
       "stopReason": "healthy"
@@ -246,63 +252,66 @@
       "shockPct": 25,
       "rounds": [
         {
-          "liquidateTx": "2qoBAMfZCn2yBWs2hjVxEB3aRV5BXUGDhUSsCR5HzrmiZ3mUAvA5wcGZfvoxDN8BBSRqZZzt6pWUVFX2aPGFMbuR",
-          "sellTx": "YdZg4n3ozrxv3dMCv7ZxgRXcdx5f6qHPojE8cXcCxfquXHbkaxBz8CCb1mWaGvGDZsrsvCCgkRcc9ox8wSNA2od",
+          "liquidateTx": "3yemiARQjNPPH33cfhPbpVa1P9HVL4iqncvNGkN9yvjQMWCwuVyDP8ve94bRA1ZJWB6hfm7ntzadSZ8hvRSidPja",
+          "sellTx": "2bDtbzyHwFNZX4eAz7LGcRn9qRo96cPgRKNU6gzDKmafwxRbyNpJxRb9pPEjxB4Hb8oLttrqBqusfRpfPiK5JC1P",
           "pool": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
-          "repaidUsdcAtomic": "3834661864",
-          "collateralSeizedAtomic": "1523649026",
-          "usdcFromSaleAtomic": "3980196549",
+          "repaidUsdcAtomic": "3834709713",
+          "collateralSeizedAtomic": "1523648978",
+          "usdcFromSaleAtomic": "3980196426",
           "otherCostsUsdcAtomic": "0",
-          "debtAfterUsdcAtomic": "15338647845",
+          "debtAfterUsdcAtomic": "15338839152",
           "healthyAfter": false,
-          "ltvPctAfter": 69.5654844,
+          "ltvPctAfter": 69.5654818,
+          "collateralValueUsdAfter": 22047.063176543008,
           "poolPriceBeforeUsd": 261.9525,
-          "poolPriceAfterUsd": 261.0271234856997
+          "poolPriceAfterUsd": 261.0271235141976
         },
         {
-          "liquidateTx": "514XGMcNgZmZzGsTjRLBaHfDtZcFNmJECFKxjH2CG518MZskeSvBGnnX5HiusLk7tU5VptKeehZ418JdoS4WywF",
-          "sellTx": "599aJnhy9jcHX7YBLPrX2B9fFzm96uWNrUpSvAEsxRyWnahcAMC5XidP6SyXfcdbyzhLJsDDdhF37rdvuAPrfHyY",
+          "liquidateTx": "4JToWVbLZR1c41SngGkHdmbjDgT6c3aoXXau4JJ2R1v7UG4HVumsokgzKNQftYfENhN2JWhR47dg43NvazCZedGg",
+          "sellTx": "2DeKv6TxobmynbqwfUy3MbSHV6qwUbwQ1kNXt8qKZb2kU8jAM2WkVcJgqpKrYPRjczUA2oZaRND88XrYSADLx6hx",
           "pool": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
-          "repaidUsdcAtomic": "3067729604",
-          "collateralSeizedAtomic": "1200261498",
-          "usdcFromSaleAtomic": "3125520885",
+          "repaidUsdcAtomic": "3067767874",
+          "collateralSeizedAtomic": "1200261467",
+          "usdcFromSaleAtomic": "3125520804",
           "otherCostsUsdcAtomic": "0",
-          "debtAfterUsdcAtomic": "12270918586",
+          "debtAfterUsdcAtomic": "12271071629",
           "healthyAfter": false,
-          "ltvPctAfter": 65.1734108,
-          "poolPriceBeforeUsd": 261.0271234856997,
-          "poolPriceAfterUsd": 260.3013147362037
+          "ltvPctAfter": 65.173408,
+          "collateralValueUsdAfter": 18826.26252558536,
+          "poolPriceBeforeUsd": 261.0271235141976,
+          "poolPriceAfterUsd": 260.30131478332385
         },
         {
-          "liquidateTx": "4dyr2CXt7ivDWvpXWEjtYgmeCJEE2pYfF5Uqydy49Uwm1ZAiassAVuJj83GSbdwrfgzmBBHX5YnG6LR4GnNdtBj2",
-          "sellTx": "4jDD1TtkidtJmsWZ31EQLNMBtXSVr4cjp4zqAHSQ4Pd2rX8W2HwipTNtwDDz5mynaHXh2CKfNJedSKiHyA99nVnP",
+          "liquidateTx": "5z93Gmp8UFqcKph2dF2mUjjwr4wnrwj6QUAYiFxzevjAwAkuCoUXSmVkephe9cza9temujDCHQQCp5j35HEdDBiN",
+          "sellTx": "4QbzC39Lv5kHYsfFDk39jB3VxFU3RGGi4a4QuVdzW2S1GJvoncWBgzmXrRDbGvQJ26cocAUHJXN9zs3BQoRBxHtA",
           "pool": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
-          "repaidUsdcAtomic": "2454183745",
-          "collateralSeizedAtomic": "960209222",
-          "usdcFromSaleAtomic": "2494161522",
+          "repaidUsdcAtomic": "2454214381",
+          "collateralSeizedAtomic": "960209205",
+          "usdcFromSaleAtomic": "2494161478",
           "otherCostsUsdcAtomic": "0",
-          "debtAfterUsdcAtomic": "9816735144",
+          "debtAfterUsdcAtomic": "9816857631",
           "healthyAfter": true,
-          "ltvPctAfter": 60.4061701,
-          "poolPriceBeforeUsd": 260.3013147362037,
-          "poolPriceAfterUsd": 259.722794692636
+          "ltvPctAfter": 60.4061675,
+          "collateralValueUsdAfter": 16249.621920990005,
+          "poolPriceBeforeUsd": 260.30131478332385,
+          "poolPriceAfterUsd": 259.72279474983463
         }
       ],
-      "forkSlot": 481078038,
+      "forkSlot": 481098285,
       "collateralAtomic": "10000000000",
       "position": {
-        "obligation": "4jxzDUb3x2nr1VUR4pfvSTNtovtCucB16jbH14yCSMfa",
-        "owner": "99V6ecYpubVjtJKeZrbMhdzbE6srL7UmEoSdvQ654Hoj",
+        "obligation": "DqS5n4PkC3G4bTLT2CBFvSpyZMtN6w3Udj3K1T77uxdg",
+        "owner": "HqLXRuE6aw7DUwkSqD2LCBubnkPZoMcU9KymBtpHPE68",
         "maxLtvPct": 55,
         "ltvPctAfterBorrow": 54.8900004,
         "collateralAtomic": "10000000000",
-        "debtUsdcAtomic": "19173307529",
+        "debtUsdcAtomic": "19173547221",
         "txs": [
-          "3LNvGfohV861czmtfdZQdAU3RvaeaWymy4wffURnTBm1zfMTKWGDxGqUHBS5DdtZ9qgXDnLFeqBMsAU7BtRnMAh4",
-          "S7VdAMoEd4Lg1FKagU5huTm6xuXsTBnc8RUVYsHS4e1TfmUFSssFGm3vhEXGeFQCfjuBjSpG7fgFpw7mdYCHrCW",
-          "25SnCJBXYwo4sCYnvnvSRFCykfTHDDMT6AGVYBT4YDbYGUoFPFWsb6XYWnBDrSMFgEbpMWn6kS7J4r3aJSG7kf37",
-          "4sXSAQdiD1ZWFbf53BYfENjqArJ4dwGsVfJxrKmy5vZn5CGSA2r6DEuGyawnfPeWkn8PZndx9s2jDVw7hCSBcZvC",
-          "3BwvpjENLndj3A3GXz2uefV82Eb7B8rrMBFDwGW9gjkvpTtHNSRr3Aqk67JYZXxo7acnu1oGXt5y9gfsnW5uCBG3"
+          "36EE3B6aGcxMA47fj7JCRJz6wNPy7nAc23qt2rcBBGqrpt9QutC69X8ruAC5TSKkFLTDo5vYtD8VNj8iKrmpMw8D",
+          "4dUugVU2gL2QfF5oZhXjWARYRTurHfLoPGxKfWZajtmkq22mgji8BZ5L8Ky8CnAdLgt12Tmfoww7DczjvKsuJC2Q",
+          "A5onfPmDLKmUdW655M7nmMPuBBruMXpQDnFnjkdkNudSSWJPwbMddwcdp66YfcGP4AyDmDiooJ66EkQWho3awgL",
+          "XzHMTnc5SLvMLNs4v9d5y715msSKbG86yLwBJwFzLYrAAMsfyEEkLJDiU52EAKdsX3eE1h3nkc9XXgqQ8pRZsNb",
+          "47uvUCCYns9H6QnqLJpb5Yo1HMfA43wRmeYEds7D2k6RbRRe7e3pq4w2PPji8VRS7PWNnv59YYArYxUgNkzo7atc"
         ]
       },
       "oracle": {
@@ -321,27 +330,28 @@
           "TWAP_AGE_CHECKED",
           "PRICE_USAGE_ALLOWED"
         ],
-        "refreshTx": "3gfDK3f7yisynYuAiaiSrrHsAsaHoxWr5Pt3MhF8r2huD3cEMFQx57X9mbkM9N9pnz4W7t5H1F3aKVArNbCPesXj"
+        "refreshTx": "5FWtb4eihBRiCbspPcEiKbqzH2cfVeXB7qKtPZgR5HLaaGLeZU4x73qT3g5zrKF8EtrqaRSSmCTmTYDNkQK7GhEy"
       },
       "start": {
-        "debtUsdcAtomic": "19173307692",
+        "debtUsdcAtomic": "19173547328",
         "healthy": false,
-        "ltvPct": 73.1866679
+        "ltvPct": 73.1866676,
+        "collateralValueUsd": 26195.24999995596
       },
       "poolAlignment": {
         "pool": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
         "targetPriceUsd": 261.9525,
-        "priceBeforeUsd": 352.024899798511,
+        "priceBeforeUsd": 352.25177039210047,
         "priceAfterUsd": 261.9525,
-        "tslaxSoldAtomic": "154164839698",
-        "usdcReceivedAtomic": "477221566985",
+        "tslaxSoldAtomic": "154688490435",
+        "usdcReceivedAtomic": "479063720594",
         "txs": [
-          "36cck5CFWtXdne9UYEfXdXunMneL6SdcwAAEHu2ANarGm1dg9DfDm1jvLGBT9URfPoxNcs4K6is1h4fH8UE2MdQn",
-          "2L9kXL3kLLsdxa9yKSKUbfTZYXiqn7GH3sMNfPMqVLGm5LHvfQJ9DaPdZK3mghqzmQArf11JJAtuQ9ikYrHM9NkR",
-          "3Mspj5GwL9EiQX48wvG27nsFYpXt9vdv1mKuu68NZecEweUjeMFc2caUeHcmKSb6UZeXZND5EsLFxh6XyHDuDYmP",
-          "3BmGf7iSgcRvoWRSPWTgugDTt2zLJExcb1LchMjmWkn4ZZG3AziHKkWAufbSQ2wUaGkPwL8HzYAr7fy1BACViEgU",
-          "4ozGGUEcTCvyf6Wenuv4UoJQmnz6QK9248uaEPofEgs6jFwTC7rawKzCbkxATrfZZpCtK6TfcTDZS176f8rs7DgF",
-          "5LKU2o17Ubv87HtHPACAGjVagNCgKRPtkjMk4rfv3HiAbNxUFCrA7mZcRq8Rfu3THhauybeiZ9QETbLwpST9ALG9"
+          "YKdLePxdxa1jg9uULWSaZwQXadfcfUjNEy4ip6o8FqjDgPuGGjWJcFBHQ4KwXPY5dcoWtqHwbHTueLWiCAcfAfi",
+          "34fTKCjcKgfANS9HV7FjLY4vM5tCmP2DSZkRx7hcvPrRrVr7Pr1rBuFRwYGBAu4BEb8DTWtuGSkQrw3j58oXtk8M",
+          "8v6cbAbGFxCefk4bcBGHwPRXn2AuFSVmUBz8CtjpwvKVoEAmQwFXCYGrqMeRxPcgFxr8q9AnKTKxDhvEvWqhj5S",
+          "3gVQZJ9rhzLbCNidTxcaZ22r9S3qn8qywsscDQPNGondS3GEZdCN3ku1NScz8PXqYDPddut6aMDPJqUDqPDFfR9F",
+          "uQkeJ3FBKnNstSdzoDUZ5RFsq1GGvG4YdWQpPhB67PB9oE8L53FqEpSmCDqK6Z1d3rMxH6ykKyUBXEofPQpLV2V",
+          "67RaoyaJdVjo7E8CCgfGXqPyp8cw4Yrjta9qzjYfB3Q5yZezvntZwzKLb815jycuQbSJSZ9Hs1HUn823qPM1LBtT"
         ]
       },
       "stopReason": "healthy"
@@ -350,88 +360,92 @@
       "shockPct": 30,
       "rounds": [
         {
-          "liquidateTx": "hCHxLm7qhLyLTS8o7MNMXRg5qr7db256jrgxnh2tEEaHvdveyjPKUXZoVZUdiXJM5F9cBhmHza2RtC1vPL9gk7Z",
-          "sellTx": "25Eu9nq7bfGwcGbRgB7E27cj1dmu6hZoJP4PywsFyKURE8JrDKCW32gnCWRePqqzUxCzAhguBKR9hh2xFYXD8Xwu",
+          "liquidateTx": "b7yeNkEvJpzvurHDsiwzcHAaYsLqQYdU4STGS5oNiTAr4d53nD3qe8fMgx4x7XhFzF6u5KQ5S3cUr8yScYByBox",
+          "sellTx": "417GfoKUFLvy7MdT36RGaos5iZAcMChbEKoGN9fpftKbo4EZBuLjyZS8S6MjQT6W5ZHgf7dfzVArbbLY5RYvUXz2",
           "pool": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
-          "repaidUsdcAtomic": "3834646573",
-          "collateralSeizedAtomic": "1646700171",
-          "usdcFromSaleAtomic": "4014254235",
+          "repaidUsdcAtomic": "3834791371",
+          "collateralSeizedAtomic": "1646700113",
+          "usdcFromSaleAtomic": "4014254094",
           "otherCostsUsdcAtomic": "0",
-          "debtAfterUsdcAtomic": "15338586421",
+          "debtAfterUsdcAtomic": "15339165611",
           "healthyAfter": false,
-          "ltvPctAfter": 75.8094301,
+          "ltvPctAfter": 75.8094269,
+          "collateralValueUsdAfter": 20231.185039482723,
           "poolPriceBeforeUsd": 244.489,
-          "poolPriceAfterUsd": 243.5512636011077
+          "poolPriceAfterUsd": 243.5512636340745
         },
         {
-          "liquidateTx": "2kshgAueTw4n14CRafKBaaVCiLUh6N3oerWbb3xKRv4LxXNDN9wC4FKRpzbBe2TQh7GDcDNamjxJp3dsPKGtXum1",
-          "sellTx": "3sAkT5FPHsdhAnT9oHZmzaYcEuitUbugoeLiiHLP9v2huuXUBF7UEXNFWovNnec1z67KB4o7xBXnpNheHKBkQRtJ",
+          "liquidateTx": "ZPN6kwcHj4og9e6pmMjj1PPjHMKL4rSAPmu2Vu1Mm5dKT7kMCbjKxbRPtgKxhFeZvwVbAMD5wtEtdeA6ZH3YvU6",
+          "sellTx": "2qpu6zU5jGT8iJa81GvNM3AAGDUZc5ejq5DBG3WKite5VZLPjtnvkBVnJhSA5syKMfDc16RnS3eN7ffmig8CFN7r",
           "pool": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
-          "repaidUsdcAtomic": "3067717319",
-          "collateralSeizedAtomic": "1317360163",
-          "usdcFromSaleAtomic": "3200324225",
+          "repaidUsdcAtomic": "3067833148",
+          "collateralSeizedAtomic": "1317360113",
+          "usdcFromSaleAtomic": "3200324104",
           "otherCostsUsdcAtomic": "0",
-          "debtAfterUsdcAtomic": "12270869344",
+          "debtAfterUsdcAtomic": "12271332694",
           "healthyAfter": false,
-          "ltvPctAfter": 72.7870185,
-          "poolPriceBeforeUsd": 243.5512636011077,
-          "poolPriceAfterUsd": 242.80495342999876
+          "ltvPctAfter": 72.7870148,
+          "collateralValueUsdAfter": 16857.013014867156,
+          "poolPriceBeforeUsd": 243.5512636340745,
+          "poolPriceAfterUsd": 242.80495349110328
         },
         {
-          "liquidateTx": "2UmqmMAEdKgZvDRivNSaqP2CZpGMtFZ6QieBUF6tjf9zXpLTpZPCxBM7bNJmjU4VBibCpHrtF6F2iSLKBEYdfUBh",
-          "sellTx": "4nDTGCxGmgeeYijcTCPJXFdfyseCMSkdSt2YRQaBuRo2VWZNFxSKPH36ntLTgBhixobnYJDov1sg14kRWxHEk7VG",
+          "liquidateTx": "29ibtKW6Uks35AS6yMmkqKNuS4wwpr1PAZVFfqRBxH3rnKx2HjJchEJCr4JfR7C3DtLqAuhTCgt7MBi6Q729SfS1",
+          "sellTx": "2LsqtErrMKyTJv2PhcZ2fKAow7DZiczvk5mbYx1b2x7QgHHV3EVmWxndRV48T7wKAJGh3oUJY4omqnv5KoXuoXcq",
           "pool": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
-          "repaidUsdcAtomic": "2454173904",
-          "collateralSeizedAtomic": "1042782275",
-          "usdcFromSaleAtomic": "2526328813",
+          "repaidUsdcAtomic": "2454266560",
+          "collateralSeizedAtomic": "1042782212",
+          "usdcFromSaleAtomic": "2526328661",
           "otherCostsUsdcAtomic": "0",
-          "debtAfterUsdcAtomic": "9816695750",
+          "debtAfterUsdcAtomic": "9817066346",
           "healthyAfter": false,
-          "ltvPctAfter": 69.0668976,
-          "poolPriceBeforeUsd": 242.80495342999876,
-          "poolPriceAfterUsd": 242.21662667364077
+          "ltvPctAfter": 69.0668923,
+          "collateralValueUsdAfter": 14211.98073749924,
+          "poolPriceBeforeUsd": 242.80495349110328,
+          "poolPriceAfterUsd": 242.21662677003818
         },
         {
-          "liquidateTx": "9NwoibzNJSWaGbE3FsMCcx6jZc9ePn1SFQDRStubCa3RdoKRVNVv1UXCfEWAYiv4Qn3VhgiYXBQBPauE7KVqQwL",
+          "liquidateTx": "2dDfKkBHVG5k2peBranXXRmNFxHSbdZe114B5RK73tNkjbqdkKJtVj4GXB7rLUvvDicbzdkBudzSuzXui8brUvbP",
           "sellTxs": [
-            "4roQ3Z6sYFMb9hADyhNtpfFi1LZkmGZip47ujP5kmmvJakWpAmdW3ZXA4yVc6MhGjGmeCXQdE6B2Uv4UZT779aGU",
-            "4oZNXL7W41RoUCxrFwPDV2Rg2Z64sEimFp77YyPdKb9nnoRmefo6DpEfGKcAoDrw3EUSQbrmCasee2We7Nfcz4Vk",
-            "4KxMATSvXGNpXxdkxe4nLUr188oSotqLzzr7BpQUNyqs3kNaJByUv3o4HdoRyMvtBVZ3fDX92xNf6syibxekskf1",
-            "4vnwN83xGDLw6LKLLJbiRf3uc4L6xpozefkt8bvo1opU1GxMvrHjJEu61E68BYBvHdtJLrscgo6J6tLJKuJPL5GW",
-            "5Z7wCSVBmZkTg2siSRi7Fiej4fSVXs26CnQHgbfoLArvJQEckoTvNc7GC9XbA7Mmtjmz31hQ6LruF1cnXnWrU9n9",
-            "5EPMDaGehLrHes7MRFmD1eBhq9HxKhokZ2vmxhxu92RqbTfUiaBTDoCcCrwgnfgnYhovENfUMHoT78y6CHJzxPV",
-            "4UtcuggtEouWBKF4tYfS3Ej43we6tYaGrnhx8CPYiRD9UsvqwJSGMNC8ZP2u7TjNNTmZAPu5p88ZFh1gEdhfc9CM",
-            "51pfcd3Ayrj6pdGRL4ix8GqEzxQMNGf2S5RE2BN8gqPxj8Eotcbt1QZzpmvEmSxt5GNn5SYtFJEAsWrUZ8L2JqgP"
+            "4Rof164M7qg7njLYEhXzjLZ9KfHi4Kynis4mqEyis6kqKuw93upDPE5qCg57Mr8zcjmLJ634gLWNzgKR7L5kjhgB",
+            "2AEXmocoa315mCNSNoYd5uVdM4Nhg5vJ4vPx4QBcp653aA52RYiPqPF4Ty17QDxE7MmkUb4TwrXt9igPZd5qQ4xN",
+            "32ufu5yFP3QRdtZWWYFu9p2dsD2R8q1hhAxZFR53awCWGJSUdWC1dTheKAU7NXK9S2AbS2ZH8FzWEqB9kaQWAktW",
+            "2WXCi8KCuoX6PWGBTR5LMTSX7V1gm1LYUTstZuniy4AjQVSueq3qyUf55GsYjnmbA1kLTmPyBrVD7ZFEScmHq3GQ",
+            "4rToPYmtB4SLvGALkdSUt5cM2wxueiPWCPtQEaULB6sKohqTtNV1afuLgQhTZHmDPU9xnebG5jE49WWBKKhwvr9n",
+            "RX3FELxosaNdTbDq5oeHu4Q582soHAEYspbkz5SxMT8wDCTntY3Tii8abFsg8bkq8md1ByChsy2utRLnkG5CMW7",
+            "5a7GLfz8G3vicfSYYNP96bsmwbGi1rph6YsKqEj2t9LosoRA4joBd6vn8qKVRyn6fdnPNRGnRYAn9UD1si4z3dzL",
+            "2nV4j574Vyiss5NBKPU3fH4CQxTLaHZsvTaizt1K7pBx9izWu7APX3E3X55fhVdDHHa2JWUsMcAU7asbGUAG1QcA"
           ],
-          "saleFailedTx": "uy5pD3sYxRfx4g8BiCMLjLgmPoxzSEw5QSrJFE7Asfajg5bkvKs5F4yJU4Zhs5isJ7cJGtp8EwkRvMdMNYepp69",
-          "collateralUnsoldAtomic": "123460085",
+          "saleFailedTx": "4tu5jjoMHEj6D12ydS9Ats9QdMtHADErA3vr2FewEx3Dj4doTv3XX5epBCjNAhEBMCeTays6KXZqcp7jBeRc7BAv",
+          "collateralUnsoldAtomic": "123459875",
           "pool": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
-          "repaidUsdcAtomic": "1963339178",
-          "collateralSeizedAtomic": "823036483",
-          "usdcFromSaleAtomic": "1628888310",
+          "repaidUsdcAtomic": "1963413286",
+          "collateralSeizedAtomic": "823036443",
+          "usdcFromSaleAtomic": "1628888725",
           "otherCostsUsdcAtomic": "0",
-          "debtAfterUsdcAtomic": "7853356929",
+          "debtAfterUsdcAtomic": "7853653641",
           "healthyAfter": true,
-          "ltvPctAfter": 64.6270608,
-          "poolPriceBeforeUsd": 242.21662667364077,
-          "poolPriceAfterUsd": 160.69145893320854
+          "ltvPctAfter": 64.6270568,
+          "collateralValueUsdAfter": 12150.66829924352,
+          "poolPriceBeforeUsd": 242.21662677003818,
+          "poolPriceAfterUsd": 160.69145899716057
         }
       ],
-      "forkSlot": 481078705,
+      "forkSlot": 481098473,
       "collateralAtomic": "10000000000",
       "position": {
-        "obligation": "C9bGGTWNpPdZ5driS7udE7PdGZk5psjK6enTpuega7yN",
-        "owner": "EFTosCy9gYSbrKzt9ZQhtSWRNd6iLAZhcdPsbQYZcpah",
+        "obligation": "9NN6z9Geo8mqYWakDkThR7BQRqSTUXWrdgo9NwYZuc9u",
+        "owner": "GK5LeZEAF1v2JqyNuVBpANYxL4HLhrQSeQ7zUGRUACgj",
         "maxLtvPct": 55,
-        "ltvPctAfterBorrow": 54.8900004,
+        "ltvPctAfterBorrow": 54.8900003,
         "collateralAtomic": "10000000000",
-        "debtUsdcAtomic": "19173231019",
+        "debtUsdcAtomic": "19173955616",
         "txs": [
-          "3P5ttLKw7JkT8K81FQwn2FZMZxk9aK7WVdWdosSmD9tHD7WG8jP1MjdXyKq7MrRNiyAszhf7ASuGihTdY9vgyGcn",
-          "5bXLPMzALW5Ck68ykMiHCzDCeiLE76FWtFTGS1Ui1gh99y8tTkvaJ96SXVrAzLAcD7FqmD4uHJBCVEU9zCSVj6Pm",
-          "w8L8nF67fHJSx5FDiegNsSNUESFjUteZt1pfvgFw7RvehM3py1PUDt843SfmaiEGTWntkyFy9inYW67PzrnCcMq",
-          "5r3fZrkPbL6oCwALynQwT6vWAJA2X4tzpCnnuDZ3iVQGM728fvuhhMtLLV3PXEY8NvKWTfo4tH5tE87bP1VZnnvd",
-          "jxtQFbx5M6TvKi3x3AjcdxZd5AdBEYBoSTzx2hLZW2hjhtfTv9QNv8EjriWN2dkhtHnA2Dci7orYBzCmGt8Yr23"
+          "6DyAmNvKdWqYtT9M8ACY9Djp2QZcPxQS4nEh4L6rnTKLe5SchfkNoBiDoLCVRkPAk2jEiYhUThyrHmfzcosQRNu",
+          "35mLvMKcjfbMj2Lo6x4ttrVWns8MdhwbWuaascZZL7z4zuyuMcCpHo6Hz9fHN1Ev2gEvZUUXM5i17YGFWXvug36j",
+          "51LW8zKnQWwxxmvEk6zzyDsH5A6cs6ZTDqc5VWUbkD5NFutYWdYwLHXcEEfG49QHgZLs71SMuzPhD55Zmtyr4ZrX",
+          "4q5XoVafSw9t5Zi8f8saLykUuvkAvXYbAfBAz1VMQL8Uhx1bengVe9ShaZu8Egq5UZoALmxGFJBeGt1a5oyBzE6D",
+          "4uEy2cp4T9Cvr22hT3xu6PeQF8U2iaxqSBPvLMDkjapaAazqxSucH5SEzViaw3miVej1ytSq7rfkeXPdQjzUBKCe"
         ]
       },
       "oracle": {
@@ -450,29 +464,30 @@
           "TWAP_AGE_CHECKED",
           "PRICE_USAGE_ALLOWED"
         ],
-        "refreshTx": "3BEtaLFXvpdFT7vo4Zc34m6NqBkqiHAAsV3jsbEsnmBc4aNhQUXF5LjU9ZzSFM3RB4dxPG662TsZupvY13vvFZwj"
+        "refreshTx": "8h1magxw9L8KSjr64HpHXRnanD5xpDYux9SCKcibip3i1xEU4RYP3Vh7bEdNZz3QM6LbJShouxjwNFFZeP7TJAr"
       },
       "start": {
-        "debtUsdcAtomic": "19173231291",
+        "debtUsdcAtomic": "19173955724",
         "healthy": false,
-        "ltvPct": 78.4142874
+        "ltvPct": 78.4142865,
+        "collateralValueUsd": 24448.899998481756
       },
       "poolAlignment": {
         "pool": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
         "targetPriceUsd": 244.489,
-        "priceBeforeUsd": 352.02489874390704,
+        "priceBeforeUsd": 352.25177039210047,
         "priceAfterUsd": 244.489,
-        "tslaxSoldAtomic": "183942067709",
-        "usdcReceivedAtomic": "552524904977",
+        "tslaxSoldAtomic": "184465720734",
+        "usdcReceivedAtomic": "554367066629",
         "txs": [
-          "2kQC5HS5Znb5uDVTxiXZhcdFmG1eZXvaVL76mQ2qbxxJdZ4SggGW3QET6grejFNZYhih8YLc5h6WD8Aan3kFfGKh",
-          "3JkjVrCLtw3B2Dca3QVvignPQm5o6aS99dFnaDhnfEJQqhEdJA8Xhyt7LiJzosSDnofbvZVY7SnRJ597wGA8aiFU",
-          "4ESnb29mjaQWurWrobkJmSr1F6cSh1gQiM2on5KdhhwjGqwRGewGWnjPeWhLrt9N12Da7uquh2T8377TeLV4RWrp",
-          "2LXbTzKhTLjQAGBfincoYiXp1ZALh2roJdnb8p7KoJq6W24hdEs9B1SQtDicVvyLpHFvqHw987igPyotgvpwS5To",
-          "3Fc58gnUgKtiAyxk9vGgf8z4FD3Sv6z5H71QPqB1JQAWypYyR3PWgSHekBNXfb383G3nwm8zAKdAej82QuuN4VL3",
-          "5qPTPwMpWZjw54rBqyxcM3nbBbAVNUyhNpoduyPxKi9fopSzJZzbXY6UBt41XxMFKceMR7z1wQ5mUZiKkAhhkpa2",
-          "5rnK5HEdkDv91Xy3X7FkXABcbbZJShHDnXVhQnCYiSh3iFcatSyhPqWVTvYSCiiqjDDzpZ67GbzQacuetnQVsJNx",
-          "4NKgZLEv7GyoCca3B6FtSStzid3fzHFFawsSkMMYytSECzn68mKzyLwzKYTJK3Z54nyKdFmHdMrtJdnkGy6nPGzb"
+          "5VqDTHwYhYSzw3pTvo14k42YdAQQzmcmhze3qvaYoGQujs3bHgjYm3VVVHqB6RzbhDqeLaQyHyWFgzj9Jh9cGUhi",
+          "28daF1EdpFLLjm97JBAwRQearDo1Uwzp5ojNXLotxUrEZ8cJiFi2LJ5YLHwchE6ygcQo6WUyqjp2dAEWp2j62aNi",
+          "24wgCpLhsJop2WFc3G94Ko4CGCLA3WXHAxZCeuiTXnJygF85xBsPQfVVxd5LmBqDD2E2HbMmjvR2SpPGcgSvfcJT",
+          "wZUSgqPqhLGzkCfSVAVeSEqDVB6LcYe3y5yc6yVsfHb2txALquNTEnanuaH2v1aoMMKuoVZNh67JUUfMZm7sSSr",
+          "2rRUHb4VJcnU9vzSTYRCW9qnXQ6BW9tjmZAZ8jW2QcQBk1ooiD5pnLinud9dAqJQumJMukbVzidzRg6Ma72Q5EBz",
+          "3irbQbuVTm1DcMh3x8TYjsiw3pPDUKViNE3bRQ2EtroasW9Em4JDV59p68DkDjnFDdHLCKdsxST5dwKM4xWfgBtz",
+          "58P7h6BTCWfCMEzQYZWbkiTwCxXWercoHPKJoNj9tdSczDDCdwvZKtqFDmPvycT29NvHTeFr96Hb5FxsdfpKfjF4",
+          "62SvTEFUwsLTY4Yswzo49XC2fJyKmCAVnqiS3hXCQ9mLZFsVZRHBA52UER9phswDkTFAqTsEyffKcu2BhrhWqyoq"
         ]
       },
       "stopReason": "unprofitable"
@@ -481,12 +496,12 @@
   "reported": {
     "t1ShockPct": 30,
     "t2ShockPct": 30,
-    "badDebtUsdcAtomic": {
+    "strandedDebtUsdcAtomic": {
       "16": "0",
       "18": "0",
       "20": "0",
       "25": "0",
-      "30": "9816695750"
+      "30": "9817066346"
     }
   }
 }

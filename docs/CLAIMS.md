@@ -31,11 +31,11 @@ Status means:
 ## Last verify run
 
 <!-- verify:start -->
-- (a) **pass**: results/tslax-100.json: 5 positions, LTV 54.8900004% to 54.8900009% vs max 55%; all transactions succeeded | results/tslax-reserve.json: 5 positions, LTV 54.8900002% to 54.8900036% vs max 55%; all transactions succeeded
+- (a) **pass**: results/tslax-100.json: 5 positions, LTV 54.8900003% to 54.8900004% vs max 55%; all transactions succeeded | results/tslax-reserve.json: 5 positions, LTV 54.8900005% to 54.8900007% vs max 55%; all transactions succeeded
 - (b) **pass**: results/tslax-100.json: reserve read the written price at 5 shocks (within 0.1%) | results/tslax-reserve.json: reserve read the written price at 5 shocks (within 0.1%)
 - (c) **pass**: results/tslax-100.json: 10 of 10 liquidation transactions succeeded | results/tslax-reserve.json: 5 of 5 liquidation transactions succeeded
 - (d) **pass**: results/tslax-100.json: 10 sales succeeded through 1 pool(s): 8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF | results/tslax-reserve.json: 5 sales succeeded through 1 pool(s): 8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF
 - (e) **pass**: results/tslax-100.json: T1 = 30% | results/tslax-reserve.json: T1 = 16%
 - (f) **pass**: results/tslax-100.json: T2 = 30% | results/tslax-reserve.json: T2 = 16%
-- (g) **pass**: results/tslax-100.json: 16%: 0 USDC; 18%: 0 USDC; 20%: 0 USDC; 25%: 0 USDC; 30%: 9,816.69575 USDC | results/tslax-reserve.json: 16%: 1,145,539.497079 USDC; 18%: 1,145,542.251769 USDC; 20%: 1,145,547.37938 USDC; 25%: 1,145,556.367125 USDC; 30%: 1,145,552.305389 USDC
+- (g) **pass**: results/tslax-100.json: 16%: 0 USDC; 18%: 0 USDC; 20%: 0 USDC; 25%: 0 USDC; 30%: 9,817.066346 USDC | results/tslax-reserve.json: 16%: 1,137,863.973196 USDC; 18%: 1,137,867.586543 USDC; 20%: 1,137,865.879554 USDC; 25%: 1,137,876.997839 USDC; 30%: 1,137,866.891018 USDC
 <!-- verify:end -->
