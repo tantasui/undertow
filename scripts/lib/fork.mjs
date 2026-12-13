@@ -4,6 +4,7 @@
 
 import { createHash } from 'node:crypto';
 import { PublicKey, TransactionInstruction } from '@solana/web3.js';
+import { Reserve } from '@kamino-finance/klend-sdk';
 
 export const KLEND = new PublicKey('KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD');
 export const SCOPE = new PublicKey('HFn8GnPADiny6XqUoWE8uRPPxb29ikn4yTuPa9MF2fWJ');
@@ -41,9 +42,38 @@ export async function setAccountData(url, pubkey, account, data) {
   await rpc(url, 'surfnet_setAccount', [pubkey.toBase58(), { lamports: account.lamports, owner: account.owner, data: data.toString('hex') }]);
 }
 
+// Nothing cranks Scope on the fork, so its prices age with the fork's clock and Kamino rejects them
+// after maxAgePriceSeconds (300 s for TSLAx, 180 s for USDC). This keeps each listed entry's value
+// and only moves its slot and timestamp to "now" on the fork.
+export async function restampScope(url, scopePk, entries) {
+  const account = await getAccount(url, scopePk);
+  const clock = await getClock(url);
+  let data = account.data;
+  for (const i of entries) {
+    const e = readScopeEntry(data, i);
+    data = writeScopeEntry(data, i, { value: e.value, exp: e.exp, slot: clock.slot, unixTimestamp: BigInt(clock.unixTimestamp) });
+  }
+  await setAccountData(url, scopePk, account, data);
+  return clock;
+}
+
 // Drop the fork's copy so the next read fetches the account from mainnet again.
 export async function resetAccount(url, pubkey) {
   await rpc(url, 'surfnet_resetAccount', [pubkey.toBase58()]);
+}
+
+// A reserve's books and its token accounts must agree: klend checks vault balances after every
+// transfer. Resetting only the reserve after an earlier run moved tokens leaves them out of step,
+// so this refetches the reserve together with its vaults, collateral mint and farms.
+export async function resetReserve(url, reservePk) {
+  const pk = new PublicKey(reservePk.toString());
+  await resetAccount(url, pk);
+  const r = Reserve.decode(Buffer.from((await getAccount(url, pk)).data));
+  const linked = [r.liquidity.supplyVault, r.liquidity.feeVault, r.collateral.mintPubkey, r.collateral.supplyVault, r.farmCollateral, r.farmDebt]
+    .map(String)
+    .filter((a) => a !== PublicKey.default.toBase58());
+  for (const a of linked) await resetAccount(url, new PublicKey(a));
+  return linked;
 }
 
 // Scope OraclePrices: discriminator 8 + oracle_mappings 32, then 512 DatedPrice of 56 bytes:
