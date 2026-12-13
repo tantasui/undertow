@@ -134,6 +134,51 @@ test('verify fails when the reserve did not read the written price', () => {
   assert.match(out, /^\(b\) fail .*shock 10%: reserve read 400, oracle holds 360/m);
 });
 
+test('verify checks the position of every shock, not only the top-level one', () => {
+  const { code, out } = withCopy((dir) => {
+    const run = synthetic();
+    run.shocks[0].position = { ...run.position, ltvPctAfterBorrow: 40 };
+    writeFileSync(join(dir, 'results/synthetic-run.json'), JSON.stringify(run));
+  });
+  assert.equal(code, 1, out);
+  assert.match(out, /^\(a\) fail .*shock 5%: LTV after borrow 40% is not within/m);
+});
+
+test('a sale split across several transactions needs every one of their logs', () => {
+  const split = (dir) => {
+    const run = synthetic();
+    const r = run.shocks[2].rounds[1];
+    r.sellTxs = [r.sellTx, 'SYN-sell-20-2b'];
+    delete r.sellTx;
+    writeFileSync(join(dir, 'results/synthetic-run.json'), JSON.stringify(run));
+    return r.sellTxs;
+  };
+  const ok = withCopy((dir) => {
+    const [first] = split(dir);
+    cpSync(join(dir, `logs/${first}.log`), join(dir, 'logs/SYN-sell-20-2b.log'));
+  });
+  assert.equal(ok.code, 0, ok.out);
+  const missing = withCopy((dir) => split(dir));
+  assert.equal(missing.code, 1, missing.out);
+  assert.match(missing.out, /^\(e\) fail .*shock 20% round 2: sale log missing or failed/m);
+});
+
+test('a sale cut short by the pool running out of liquidity is evidence, a plain failure is not', () => {
+  const exhaust = (logText) => (dir) => {
+    const run = synthetic();
+    const r = run.shocks[2].rounds[1];
+    r.saleFailedTx = 'SYN-sell-20-2-fail';
+    r.collateralUnsoldAtomic = '1';
+    writeFileSync(join(dir, 'results/synthetic-run.json'), JSON.stringify(run));
+    writeFileSync(join(dir, 'logs/SYN-sell-20-2-fail.log'), logText);
+  };
+  const ok = withCopy(exhaust('Program SYNTHETIC_SWAP invoke [1]\nProgram log: Error Code: LiquidityInsufficient. Error Number: 6016.\nProgram SYNTHETIC_SWAP failed: custom program error: 0x1780\n'));
+  assert.equal(ok.code, 0, ok.out);
+  const other = withCopy(exhaust('Program SYNTHETIC_SWAP failed: exceeded CUs meter\n'));
+  assert.equal(other.code, 1, other.out);
+  assert.match(other.out, /^\(e\) fail .*shock 20% round 2: sale log missing or failed/m);
+});
+
 test('verify reports "not run" when there are no results', () => {
   const dir = mkdtempSync(join(tmpdir(), 'undertow-empty-'));
   try {

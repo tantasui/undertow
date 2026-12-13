@@ -35,7 +35,7 @@ export function makeSender(url, rpc) {
     sent.push(r);
     const tail = r.err ? r.logs.slice(-12) : [];
     console.error(`${label}: ${r.sig} ${r.err ? 'FAILED ' + JSON.stringify(r.err, bigintJson) : 'ok'}${tail.length ? '\n  ' + tail.join('\n  ') : ''}`);
-    if (r.err) throw new Error(`${label} failed`);
+    if (r.err) throw Object.assign(new Error(`${label} failed`), { result: r });
     return r;
   }
   // Account creation goes first; refresh_reserve / refresh_obligation must share a transaction
@@ -110,9 +110,9 @@ export async function refreshObligation({ url, market, owner, payer, sender, lab
 
 // Deposit `collateral` TSLAx from a fresh wallet and borrow USDC up to `fraction` of the SDK's max
 // borrow amount; then refresh so the obligation stores its post-borrow LTV.
-export async function openPosition({ url, rpc, market, tslax, usdc, sender, collateral = 100, fraction = 0.998 }) {
+export async function openPosition({ url, rpc, market, tslax, usdc, sender, collateral = 100, collateralAtomic: exact, fraction = 0.998 }) {
   const owner = await fundedSigner(rpc);
-  const collateralAtomic = BigInt(Math.round(collateral * 1e8));
+  const collateralAtomic = exact != null ? BigInt(exact) : BigInt(Math.round(collateral * 1e8));
   await setTokenBalance(url, owner.address, TSLAX.mint.toBase58(), collateralAtomic, TOKEN_2022);
 
   const deposit = await KaminoAction.buildDepositTxns({
@@ -162,4 +162,24 @@ export async function openPosition({ url, rpc, market, tslax, usdc, sender, coll
     borrowedUsdcAtomic: borrowAtomic.toString(),
     after,
   };
+}
+
+// A lender deposits USDC into the USDC reserve (no obligation; it receives cUSDC). Used when the
+// reserve's available liquidity is too small for the position's borrow.
+export async function supplyUsdc({ url, rpc, market, usdc, sender, amountAtomic }) {
+  const lender = await fundedSigner(rpc);
+  await setTokenBalance(url, lender.address, USDC.mint, amountAtomic, TOKEN_PROGRAM);
+  const action = await KaminoAction.buildDepositReserveLiquidityTxns({
+    kaminoMarket: market,
+    amount: amountAtomic.toString(),
+    reserveAddress: usdc.address,
+    owner: lender,
+    obligation: new VanillaObligation(PROGRAM_ID),
+    scopeRefreshConfig: undefined,
+    includeAtaIxs: true,
+    currentLedgerInstant: await ledger(url),
+  });
+  const r = await sender.sendAction(lender, action, 'lender deposit');
+  await market.reload();
+  return { lender: lender.address, tx: r.sig, amountAtomic: amountAtomic.toString() };
 }

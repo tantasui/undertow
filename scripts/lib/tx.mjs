@@ -64,3 +64,12 @@ export function fromWeb3Ix(ix) {
     data: new Uint8Array(ix.data),
   };
 }
+
+// ComputeBudget SetComputeUnitLimit (instruction 2, u32 units). Large CLMM swaps cross many ticks
+// and run out of the default 200k per instruction.
+export function computeUnitLimitIx(units = 1_400_000) {
+  const data = new Uint8Array(5);
+  data[0] = 2;
+  new DataView(data.buffer).setUint32(1, units, true);
+  return { programAddress: 'ComputeBudget111111111111111111111111111111', accounts: [], data };
+}

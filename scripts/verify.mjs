@@ -59,21 +59,47 @@ const NOT_RUN = (detail) => ({ status: 'not run', detail });
 const FAIL = (detail) => ({ status: 'fail', detail });
 const PASS = (detail) => ({ status: 'pass', detail });
 
+// A round's sale is one transaction (sellTx) or, when it is too big for one, several (sellTxs).
+const saleTxs = (r) => r.sellTxs ?? (r.sellTx ? [r.sellTx] : []);
+// A sale may end early because the pool ran out of liquidity: the failed transaction is then
+// recorded (saleFailedTx) and its log must show the pool program failing with LiquidityInsufficient.
+const exhaustionOk = (r, log, program) => {
+  if (!r.saleFailedTx) return true;
+  const lines = log(r.saleFailedTx) ?? [];
+  return lines.some((l) => l.startsWith(`Program ${program} failed`)) && lines.some((l) => /LiquidityInsufficient/.test(l));
+};
+const saleOk = (r, log, program) =>
+  (saleTxs(r).length > 0 || Boolean(r.saleFailedTx)) && saleTxs(r).every((sig) => txSucceeded(log(sig), program)) && exhaustionOk(r, log, program);
+
 // One checker per claim. Each gets one run and returns {status, detail}.
 const CHECKS = {
   // (a) The position can be created at max LTV.
+  // The runner opens a fresh position for every shock (shocks[].position); a spike may record
+  // one top-level position. Every recorded position is checked.
   a(run, log) {
-    const p = run.position;
-    if (!p) return NOT_RUN('no position recorded');
-    const { maxLtvPct, ltvPctAfterBorrow, txs = [] } = p;
-    if (typeof maxLtvPct !== 'number' || typeof ltvPctAfterBorrow !== 'number') return FAIL('maxLtvPct and ltvPctAfterBorrow must be numbers');
-    if (!txs.length) return FAIL('no deposit or borrow transactions recorded');
-    const badTx = txs.find((s) => !txSucceeded(log(s), run.programs?.klend));
-    if (badTx) return FAIL(`transaction ${badTx} has no successful Kamino log`);
-    if (ltvPctAfterBorrow > maxLtvPct || ltvPctAfterBorrow < maxLtvPct - LTV_TOLERANCE_PP) {
-      return FAIL(`LTV after borrow ${ltvPctAfterBorrow}% is not within ${LTV_TOLERANCE_PP} pp below max ${maxLtvPct}%`);
+    const positions = [
+      ...(run.position ? [['position', run.position]] : []),
+      ...(run.shocks ?? []).filter((s) => s.position).map((s) => [`shock ${s.shockPct}%`, s.position]),
+    ];
+    if (!positions.length) return NOT_RUN('no position recorded');
+    const ltvs = [];
+    for (const [tag, p] of positions) {
+      const { maxLtvPct, ltvPctAfterBorrow, txs = [] } = p;
+      if (typeof maxLtvPct !== 'number' || typeof ltvPctAfterBorrow !== 'number') return FAIL(`${tag}: maxLtvPct and ltvPctAfterBorrow must be numbers`);
+      if (!txs.length) return FAIL(`${tag}: no deposit or borrow transactions recorded`);
+      const badTx = txs.find((s) => !txSucceeded(log(s), run.programs?.klend));
+      if (badTx) return FAIL(`${tag}: transaction ${badTx} has no successful Kamino log`);
+      if (ltvPctAfterBorrow > maxLtvPct || ltvPctAfterBorrow < maxLtvPct - LTV_TOLERANCE_PP) {
+        return FAIL(`${tag}: LTV after borrow ${ltvPctAfterBorrow}% is not within ${LTV_TOLERANCE_PP} pp below max ${maxLtvPct}%`);
+      }
+      ltvs.push(ltvPctAfterBorrow);
     }
-    return PASS(`LTV ${ltvPctAfterBorrow}% vs max ${maxLtvPct}%; ${txs.length} transactions succeeded`);
+    const maxLtv = positions[0][1].maxLtvPct;
+    return PASS(
+      positions.length === 1
+        ? `LTV ${ltvs[0]}% vs max ${maxLtv}%; ${positions[0][1].txs.length} transactions succeeded`
+        : `${positions.length} positions, LTV ${Math.min(...ltvs)}% to ${Math.max(...ltvs)}% vs max ${maxLtv}%; all transactions succeeded`,
+    );
   },
 
   // (b) The oracle override changes the price the reserve reads.
@@ -109,7 +135,7 @@ const CHECKS = {
     const rounds = (run.shocks ?? []).flatMap((s) => s.rounds ?? []);
     if (!rounds.length) return NOT_RUN('no sales recorded');
     const ok = rounds.filter(
-      (r) => r.pool && txSucceeded(log(r.sellTx), run.programs?.swap) && big(r.usdcFromSaleAtomic, 'usdcFromSaleAtomic') > 0n,
+      (r) => r.pool && saleOk(r, log, run.programs?.swap) && big(r.usdcFromSaleAtomic, 'usdcFromSaleAtomic') > 0n,
     );
     if (!ok.length) return FAIL(`${rounds.length} rounds recorded, none has a successful sale log`);
     const pools = [...new Set(ok.map((r) => r.pool))];
@@ -141,7 +167,7 @@ function metricPreconditions(run, log) {
   for (const s of shocks) {
     for (const [i, r] of (s.rounds ?? []).entries()) {
       if (!txSucceeded(log(r.liquidateTx), run.programs?.klend)) return FAIL(`shock ${s.shockPct}% round ${i + 1}: liquidation log missing or failed`);
-      if (!txSucceeded(log(r.sellTx), run.programs?.swap)) return FAIL(`shock ${s.shockPct}% round ${i + 1}: sale log missing or failed`);
+      if (!saleOk(r, log, run.programs?.swap)) return FAIL(`shock ${s.shockPct}% round ${i + 1}: sale log missing or failed`);
     }
   }
   return null;
@@ -225,7 +251,7 @@ function galleryMarkdown(runs) {
   for (const { file, data: run } of runs) {
     const dec = run.collateralDecimals;
     const shocks = [...(run.shocks ?? [])].sort((a, b) => a.shockPct - b.shockPct);
-    parts.push(`**${run.asset}** (\`${file}\`, fork slot ${run.forkSlot ?? 'not recorded'})`);
+    parts.push(`**${run.label ?? run.asset}** (\`${file}\`, fork slot ${run.forkSlot ?? 'not recorded'})`);
 
     const overrides = shocks.filter((s) => s.oracle);
     if (overrides.length) {
@@ -236,6 +262,22 @@ function galleryMarkdown(runs) {
         parts.push(`| ${s.shockPct}% | ${o.priceBefore} | ${o.priceWritten} | ${o.priceReadByReserve} | ${failed} | [refresh](logs/${o.refreshTx}.log) |`);
       }
     }
+
+    const aligned = shocks.filter((s) => s.poolAlignment);
+    if (aligned.length) {
+      parts.push('', 'Pool moved to the shocked price by arbitrage before liquidating:', '', '| Shock | Pool price before (USD) | Pool price after (USD) | Target (oracle, USD) | TSLAx sold by arbitrage | Evidence |', '| --- | --- | --- | --- | --- | --- |');
+      for (const s of aligned) {
+        const a = s.poolAlignment;
+        const links = (a.txs ?? []).map((sig, j, all) => `[swap${all.length > 1 ? ' ' + (j + 1) : ''}](logs/${sig}.log)`).join(' · ') || 'none needed';
+        parts.push(`| ${s.shockPct}% | ${a.priceBeforeUsd.toFixed(4)} | ${a.priceAfterUsd.toFixed(4)} | ${a.targetPriceUsd} | ${formatAtomic(a.tslaxSoldAtomic ?? '0', dec)} | ${links} |`);
+      }
+    }
+    const topped = shocks.filter((s) => s.lenderDeposit);
+    if (topped.length) {
+      parts.push('', `A lender deposited USDC into the USDC reserve first, because it could not lend enough for this position: ${topped.map((s) => `${s.shockPct}%: ${formatUsdc(s.lenderDeposit.usdcAtomic)} USDC ([tx](logs/${s.lenderDeposit.tx}.log))`).join('; ')}.`);
+    }
+    const failed = shocks.filter((s) => s.stopReason === 'error');
+    if (failed.length) parts.push('', `Runs that failed: ${failed.map((s) => `${s.shockPct}% (${s.error ?? 'no message'})`).join('; ')}.`);
 
     // Liquidation tables only for shocks where a liquidation was set up (they have a start state).
     const liquidated = shocks.filter((s) => s.start);
@@ -266,8 +308,10 @@ function galleryMarkdown(runs) {
       }
       s.rounds.forEach((r, i) => {
         const p = roundProfit(r, 'round');
-        const result = p >= 0n ? 'profitable' : 'unprofitable: the sale returned less than the repayment plus costs';
-        parts.push(`| ${s.shockPct}% | ${i + 1} | ${formatUsdc(r.repaidUsdcAtomic)} | ${formatAtomic(r.collateralSeizedAtomic, dec)} | ${formatUsdc(r.usdcFromSaleAtomic)} | ${formatUsdc(p)} | ${result} | [liquidation](logs/${r.liquidateTx}.log) · [sale](logs/${r.sellTx}.log) |`);
+        const unsold = BigInt(r.collateralUnsoldAtomic ?? '0');
+        const short = unsold > 0n ? `; the pool ran out of liquidity with ${formatAtomic(unsold, dec)} unsold ([failed swap](logs/${r.saleFailedTx}.log))` : '';
+        const result = (p >= 0n ? 'profitable' : 'unprofitable: the sale returned less than the repayment plus costs') + short;
+        parts.push(`| ${s.shockPct}% | ${i + 1} | ${formatUsdc(r.repaidUsdcAtomic)} | ${formatAtomic(r.collateralSeizedAtomic, dec)} | ${formatUsdc(r.usdcFromSaleAtomic)} | ${formatUsdc(p)} | ${result} | [liquidation](logs/${r.liquidateTx}.log) · ${saleTxs(r).map((sig, j, all) => `[sale${all.length > 1 ? ' ' + (j + 1) : ''}](logs/${sig}.log)`).join(' · ')} |`);
       });
     }
     parts.push('');

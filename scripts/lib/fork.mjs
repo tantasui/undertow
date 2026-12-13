@@ -18,11 +18,17 @@ export const TSLAX = {
   twapEntry: 273, // reserve tokenInfo.scopeConfiguration.twapChain[0]
 };
 
+// Surfpool fetches unknown accounts from its mainnet RPC; the public endpoint sometimes refuses or
+// times out ("error sending request"). Those calls are retried a few times with backoff.
 export async function rpc(url, method, params = []) {
-  const res = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }) });
-  const body = await res.json();
-  if (body.error) throw new Error(`${method}: ${JSON.stringify(body.error)}`);
-  return body.result;
+  for (let attempt = 1; ; attempt++) {
+    const res = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }) });
+    const body = await res.json();
+    if (!body.error) return body.result;
+    const remote = /from remote|error sending request|429|Too Many Requests/i.test(JSON.stringify(body.error));
+    if (!remote || attempt >= 5) throw new Error(`${method}: ${JSON.stringify(body.error)}`);
+    await new Promise((r) => setTimeout(r, 1000 * 2 ** attempt));
+  }
 }
 
 export async function getAccount(url, pubkey) {

@@ -22,7 +22,7 @@ import { fileURLToPath } from 'node:url';
 import { KaminoAction, PROGRAM_ID, VanillaObligation } from '@kamino-finance/klend-sdk';
 import { KLEND, SCOPE, TSLAX, catchUpClock, getAccount, getClock, readReserve, readScopeEntry, resetAccount, resetReserve, setAccountData, writeScopeEntry } from '../lib/fork.mjs';
 import { TOKEN_PROGRAM, USDC, fetchObligation, fundedSigner, ledger, loadMarket, makeSender, openPosition, refreshObligation, setTokenBalance } from '../lib/kamino.mjs';
-import { TSLAX_USDC_CLMM, buildSell, loadRaydium, resetPool } from '../lib/raydium.mjs';
+import { TSLAX_USDC_CLMM, loadRaydium, resetPool, sellInSteps } from '../lib/raydium.mjs';
 import { makeRpc, tokenDelta } from '../lib/tx.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -118,12 +118,15 @@ async function main() {
     if (seized <= 0n) throw new Error('liquidation returned no TSLAx (collateral tokens instead?)');
 
     // 5. Sell everything seized into the pool.
-    const sell = await buildSell({ raydium, poolId: TSLAX_USDC_CLMM, inputMint: TSLAX.mint.toBase58(), amountIn: seized, blockTimestamp: Number((await getClock(url)).unixTimestamp) });
-    const sellTx = await sender.send(liquidator, sell.ixs, 'sell');
+    const sale = await sellInSteps({
+      raydium, poolId: TSLAX_USDC_CLMM, inputMint: TSLAX.mint.toBase58(), owner: liquidator.address, amountIn: seized,
+      blockTimestamp: Number((await getClock(url)).unixTimestamp), send: (ixs, label) => sender.send(liquidator, ixs, label), label: 'sell',
+    });
+    if (sale.sent.length !== 1) throw new Error(`the sale took ${sale.sent.length} transactions; this spike records one`);
+    const sellTx = sale.sent[0];
     const usdcFromSale = tokenDelta(sellTx, liquidator.address, USDC.mint);
     const soldTslax = -tokenDelta(sellTx, liquidator.address, TSLAX.mint.toBase58());
-    const after = await loadRaydium(url, liquidator.address).then((r) => r.clmm.getPoolInfoFromRpc(TSLAX_USDC_CLMM));
-    console.error(`sold ${soldTslax} atomic TSLAx for ${usdcFromSale} atomic USDC (quoted ${sell.expectedOutAtomic}); pool $${sell.priceBefore} -> $${after.poolInfo.price}`);
+    console.error(`sold ${soldTslax} atomic TSLAx for ${usdcFromSale} atomic USDC; pool $${sale.priceBefore} -> $${sale.priceAfter}`);
 
     // 6. The obligation after the round.
     await refreshObligation({ url, market, owner: pos.owner.address, payer: liquidator, sender, label: 'refresh after round' });
@@ -139,11 +142,10 @@ async function main() {
       debtAfterUsdcAtomic: end.debtUsdcAtomic,
       healthyAfter: end.healthy,
       ltvPctAfter: end.ltvPct,
-      poolPriceBeforeUsd: sell.priceBefore,
-      poolPriceAfterUsd: after.poolInfo.price,
-      quotedOutAtomic: sell.expectedOutAtomic,
+      poolPriceBeforeUsd: sale.priceBefore,
+      poolPriceAfterUsd: sale.priceAfter,
     });
-    shock.swapProgram = sell.programId;
+    shock.swapProgram = sale.programId;
   }
 
   const run = {

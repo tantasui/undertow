@@ -14,6 +14,7 @@ The runner writes one JSON file per asset to `results/` and one log file per tra
 {
   "schema": "undertow/run@1",
   "asset": "TSLAx",
+  "label": "TSLAx, 100 TSLAx collateral",  // optional: which size this file is (the runner writes one file per size)
   "mint": "<TSLAx mint>",
   "collateralDecimals": 0,                 // read from the mint; used for display only
   "market": "<Kamino lending market>",
@@ -24,7 +25,7 @@ The runner writes one JSON file per asset to `results/` and one log file per tra
     "scope": "<Scope oracle program id>",
     "swap": "<program id of the pool the collateral is sold into>"
   },
-  "position": {
+  "position": {                            // optional when every shock has its own position (the runner)
     "obligation": "<obligation address>",
     "maxLtvPct": 0,                        // the reserve's loan-to-value limit, read from the reserve
     "ltvPctAfterBorrow": 0,                // the obligation's LTV after the borrow, read from the obligation
@@ -35,6 +36,12 @@ The runner writes one JSON file per asset to `results/` and one log file per tra
   "shocks": [
     {
       "shockPct": 10,
+      "forkSlot": 0,                       // fork slot after this shock's reset (each shock starts from mainnet state)
+      "collateralAtomic": "0",
+      "lenderDeposit": {                   // only if the USDC reserve could not lend enough: a lender deposited first
+        "usdcAtomic": "0", "availableBeforeAtomic": "0", "tx": "<sig>"
+      },
+      "position": { },                     // same shape as the top-level position; claim (a) checks every one
       "oracle": {
         "account": "<oracle account the reserve reads>",
         "entries": { "price": 338, "twap": 273 }, // Scope entries written (twap null if not written)
@@ -46,6 +53,12 @@ The runner writes one JSON file per asset to `results/` and one log file per tra
       },
       // Everything below is written by the runner once a position exists. A shock with only
       // "oracle" (as from scripts/spike/oracle-override.mjs) counts as "not run" for claims (a), (c) to (g).
+      "poolAlignment": {                   // arbitrage before liquidating: sell TSLAx until the pool price equals the oracle's
+        "pool": "<pool address>",
+        "targetPriceUsd": 0, "priceBeforeUsd": 0, "priceAfterUsd": 0,
+        "tslaxSoldAtomic": "0", "usdcReceivedAtomic": "0",
+        "txs": ["<sig>"]                   // one per step; each step moves the price at most 5%
+      },
       "start": {                           // after the shock, before any liquidation
         "debtUsdcAtomic": "0",
         "healthy": false                   // false = liquidatable
@@ -53,7 +66,9 @@ The runner writes one JSON file per asset to `results/` and one log file per tra
       "rounds": [
         {
           "liquidateTx": "<sig>",
-          "sellTx": "<sig>",
+          "sellTx": "<sig>",               // or "sellTxs": [...] when the sale took several steps
+          "saleFailedTx": "<sig>",         // only if the pool ran out of liquidity mid-sale (log shows LiquidityInsufficient)
+          "collateralUnsoldAtomic": "0",   // collateral the pool could not take; counted as worth 0 in the profit
           "pool": "<pool address>",
           "repaidUsdcAtomic": "0",
           "collateralSeizedAtomic": "0",
