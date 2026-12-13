@@ -37,5 +37,30 @@ export async function sendIxs(rpc, payer, ixs, label) {
   }
   const tx = await rpc.getTransaction(sig, { commitment: 'confirmed', maxSupportedTransactionVersion: 0, encoding: 'json' }).send();
   if (!tx) throw new Error(`${label}: transaction ${sig} not found after sending`);
-  return { label, sig, err: tx.meta?.err ?? null, logs: tx.meta?.logMessages ?? [] };
+  return {
+    label,
+    sig,
+    err: tx.meta?.err ?? null,
+    logs: tx.meta?.logMessages ?? [],
+    preTokenBalances: tx.meta?.preTokenBalances ?? [],
+    postTokenBalances: tx.meta?.postTokenBalances ?? [],
+  };
+}
+
+// Change in `owner`'s balance of `mint` across one sent transaction, in atomic units, read from
+// the transaction's own pre/post token balances. A token account created in the transaction has
+// no pre balance, which counts as zero.
+export function tokenDelta(result, owner, mint) {
+  const sum = (list) =>
+    list.filter((b) => b.owner === owner && b.mint === mint).reduce((acc, b) => acc + BigInt(b.uiTokenAmount.amount), 0n);
+  return sum(result.postTokenBalances) - sum(result.preTokenBalances);
+}
+
+// web3.js v1 TransactionInstruction (as Raydium's SDK builds them) to a @solana/kit instruction.
+export function fromWeb3Ix(ix) {
+  return {
+    programAddress: ix.programId.toBase58(),
+    accounts: ix.keys.map((k) => ({ address: k.pubkey.toBase58(), role: (k.isSigner ? 2 : 0) | (k.isWritable ? 1 : 0) })),
+    data: new Uint8Array(ix.data),
+  };
 }

@@ -62,6 +62,27 @@ export async function resetAccount(url, pubkey) {
   await rpc(url, 'surfnet_resetAccount', [pubkey.toBase58()]);
 }
 
+// Surfpool makes slots a little slower than mainnet, so after a while a reserve refetched from
+// mainnet carries a lastUpdate slot ahead of the fork's clock, and klend's slots-elapsed math
+// overflows (MathOverflow, last_update.rs). This moves the fork's clock just past the newest
+// lastUpdate slot of the given reserves (u64 at byte 16) and waits until the Clock sysvar shows it.
+export async function catchUpClock(url, reserves) {
+  let newest = 0n;
+  for (const r of reserves) {
+    const slot = (await getAccount(url, new PublicKey(r.toString()))).data.readBigUInt64LE(16);
+    if (slot > newest) newest = slot;
+  }
+  const target = newest + 2n;
+  if ((await getClock(url)).slot >= target) return null;
+  await rpc(url, 'surfnet_timeTravel', [{ absoluteSlot: Number(target) }]);
+  for (let i = 0; i < 40; i++) {
+    const c = await getClock(url);
+    if (c.slot >= target) return c.slot;
+    await new Promise((r) => setTimeout(r, 250));
+  }
+  throw new Error(`fork clock did not reach slot ${target}`);
+}
+
 // A reserve's books and its token accounts must agree: klend checks vault balances after every
 // transfer. Resetting only the reserve after an earlier run moved tokens leaves them out of step,
 // so this refetches the reserve together with its vaults, collateral mint and farms.
