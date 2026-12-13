@@ -30,8 +30,8 @@ The status column is written by `npm run verify`. Definitions and the full pass 
 | --- | --- | --- | --- | --- |
 | (a) A TSLAx position can be opened at max LTV on the fork | LTV after the borrow is at most the reserve's max LTV and no more than 0.5 percentage points below it; every deposit and borrow transaction has a successful Kamino log | `npm run verify -- --claim a` | `results/*.json` → `position.txs` → `logs/<sig>.log` | pass |
 | (b) Overwriting the oracle account changes the price the reserve reads | At every shock, the written price is within 0.1% of `priceBefore × (1 − shock)`, the reserve reads that price back within 0.1% after a refresh, and the refresh transaction succeeded | `npm run verify -- --claim b` | `shocks[].oracle.refreshTx` → `logs/<sig>.log` | pass |
-| (c) A real Kamino liquidation executes | At least one `LiquidateObligationAndRedeemReserveCollateral` transaction has a successful Kamino log | `npm run verify -- --claim c` | `shocks[].rounds[].liquidateTx` → `logs/<sig>.log` | not run |
-| (d) Seized collateral sells through a real pool | At least one sale through a recorded pool address has a successful log from the pool's program and returned more than 0 USDC | `npm run verify -- --claim d` | `shocks[].rounds[].sellTx` → `logs/<sig>.log` | not run |
+| (c) A real Kamino liquidation executes | At least one `LiquidateObligationAndRedeemReserveCollateral` transaction has a successful Kamino log | `npm run verify -- --claim c` | `shocks[].rounds[].liquidateTx` → `logs/<sig>.log` | pass |
+| (d) Seized collateral sells through a real pool | At least one sale through a recorded pool address has a successful log from the pool's program and returned more than 0 USDC | `npm run verify -- --claim d` | `shocks[].rounds[].sellTx` → `logs/<sig>.log` | pass |
 | (e) T1: the smallest tested shock where a liquidation round loses money | T1 recomputed from the recorded rounds equals the reported T1; every round has successful liquidation and sale logs | `npm run verify -- --claim e` | `reported.t1ShockPct`, all round logs | not run |
 | (f) T2: the smallest tested shock where the lender is left with bad debt | T2 recomputed from the recorded rounds equals the reported T2; every round has successful liquidation and sale logs | `npm run verify -- --claim f` | `reported.t2ShockPct`, all round logs | not run |
 | (g) Bad debt at each tested shock | Bad debt recomputed for every tested shock equals the reported figure to the last atomic unit of USDC | `npm run verify -- --claim g` | `reported.badDebtUsdcAtomic`, all round logs | not run |
@@ -44,15 +44,21 @@ One row per liquidation attempt: what was repaid, what was seized, what the sale
 Planned runs: TSLAx at max LTV with 16%, 18%, 20%, 25% and 30% gaps. A loan at the 55% max LTV only crosses the 65% liquidation threshold after a drop of about 15.4%, so smaller gaps liquidate nothing.
 
 <!-- gallery:start -->
-**TSLAx** (`results/tslax.json`, fork slot 480516489)
+**TSLAx** (`results/tslax.json`, fork slot 481069715)
 
 Oracle overrides:
 
 | Shock | Price before (USD) | Price written (USD) | Price the reserve read (USD) | Price checks that failed | Evidence |
 | --- | --- | --- | --- | --- | --- |
-| 20% | 349.27 | 279.416 | 279.416 | HEURISTIC_CHECKED | [refresh](logs/3Si5P1HDNJ3be9WphfjU8Q3uU6BosZNux7Wpdb31YpyMabwH3sYVZPVfS3qoD1z9uiM16zzbSLsJHKkyrBJQEXfX.log) |
+| 16% | 349.27 | 293.3868 | 293.3868 | HEURISTIC_CHECKED | [refresh](logs/ZKcRF43WPmDGHPFCGg7961thD67Z8f2PkBkNwoXDFjVVEHbFNpwGy1mbHhcyqZifhn6kY39bZUXdgktHxaVEj9c.log) |
 
-_Liquidation: not run._
+Stopped early, so not part of T1, T2 or bad debt: 16% (round-limit).
+
+T1, T2 and bad debt: not run (no shock was liquidated to the end).
+
+| Shock | Round | Repaid (USDC) | Collateral seized | Sold for (USDC) | Liquidator profit (USDC) | Result | Evidence |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 16% | 1 | 3,834.664343 | 13.39577391 | 4,712.240552 | 877.576209 | profitable | [liquidation](logs/ZS9m6ApSEDMqg51Dxb14eRyiEzZ1uHTwV18qs6FGVoAQoweJpjZnRe4YxLhBa5EWhfhtbmsocZfyWSSbf57nnQN.log) · [sale](logs/5DJQzkja5sHJURZ9ULhcSN8MoM9xBq6kLmbe7ik59Fz95najqEjc2Lmgimau3jiAcvaFYDsGuHyJxrR5Exs3SV7v.log) |
 <!-- gallery:end -->
 
 ## How a run works
