@@ -1,0 +1,61 @@
+Program ComputeBudget111111111111111111111111111111 invoke [1]
+Program ComputeBudget111111111111111111111111111111 success
+Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]
+Program log: Instruction: RefreshReserve
+Program log: Price heuristic check failed token=[TSLAx]: AnchorError(AnchorError { error_name: "PriceIsLowerThanHeuristic", error_code_number: 6046, error_msg: "Price lower than allowed by heuristic", error_origin: Some(Source(Source { filename: "programs/klend/src/utils/prices/checks.rs", line: 177 })), compared_values: None })
+Program log: Token: TSLAx Price: 286.4014
+Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 49110 of 999850 compute units
+Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success
+Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]
+Program log: Instruction: RefreshReserve
+Program log: Token: USDC Price: 0.9999
+Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 23814 of 950740 compute units
+Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success
+Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]
+Program log: Instruction: RefreshObligation
+Program log: Borrow: USDC amount: 1145542427690.1111 value: 1145409.4188 value_bf: 1145409.4188
+Program log: Deposit: TSLAx amount: 597456314924.8716 value: 1711123.2503
+Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 31699 of 926926 compute units
+Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success
+Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]
+Program log: Instruction: LiquidateObligationAndRedeemReserveCollateralV2
+Program log: LiquidateObligationAndRedeemReserveCollateral amount 1145542251769 max_allowed_ltv_override_percent 0
+Program log: Liquidating liquidation_close_factor_pct: 20, liquidation_max_value: 1000000
+Program log: Obligation is eligible for liquidation, borrowed value (scaled): 1145409.4188, unhealthy borrow value (scaled): 1112230.1127, LTV: 67%/65%, max_allowed_ltv_user 65%, max_allowed_ltv_override None%
+Program log: Obligation is eligible for liquidation because of LtvExceeded with liquidation bonus: 500bps
+Program log: Obligation is liquidated with liquidation bonus: 500 bps, liquidation amount (rounded): 229108485538.0000
+Program log: Last refreshed borrows (outside elevation group) 6766645150934
+Program log: pnl: Liquidator repaid 229108485539 and received 81976463602 collateral (81976463602 redeemed to 81985957765 liquidity); protocol fee 1999425942 collateral
+Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]
+Program log: Instruction: TransferChecked
+Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 6200 of 800594 compute units
+Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success
+Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]
+Program log: Instruction: Burn
+Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 4707 of 791163 compute units
+Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success
+Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]
+Program log: Instruction: Transfer
+Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 4645 of 783142 compute units
+Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success
+Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]
+Program log: Instruction: Burn
+Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 4707 of 775101 compute units
+Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success
+Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb invoke [2]
+Program log: Instruction: TransferChecked
+Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb consumed 3664 of 766848 compute units
+Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb success
+Program log: RefreshObligationFarmsForReserve Debt
+Program log: RefreshObligationFarmsForReserve amount 916433942152 slot 481079755
+Program FarmsPZpWu9i7Kky8tPN37rs2TpmMrAZrC7S7vJa91Hr invoke [2]
+Program log: Instruction: SetStakeDelegated
+Program log: SetStakeDelegated: prev:1145542235275 -> new:916433942152 ts:1797183878
+Program log: farm_operations::refresh_global_rewards ts=1797183878
+Program log: time_passed=25772551 reward_type=Proportional cumulative_amt=0 decimal_adjusted_amt=0 oracle_adjusted_amt=0 
+Program log: farm_operations::user_refresh_reward reward_index 0 Global stake 6758816012129 User stake 1145542235275 prev_reward_tally 1690949539163850242190856675 rpt 1476112784927497
+Program log: farm_operations::user_refresh_reward reward 0, new_reward_tally (scaled) 1690949539163850242190856675
+Program FarmsPZpWu9i7Kky8tPN37rs2TpmMrAZrC7S7vJa91Hr consumed 13569 of 754747 compute units
+Program FarmsPZpWu9i7Kky8tPN37rs2TpmMrAZrC7S7vJa91Hr success
+Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 156301 of 895227 compute units
+Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success

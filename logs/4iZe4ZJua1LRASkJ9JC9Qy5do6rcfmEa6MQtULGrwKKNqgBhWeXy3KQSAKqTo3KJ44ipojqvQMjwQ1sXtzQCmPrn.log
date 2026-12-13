@@ -1,0 +1,7 @@
+Program ComputeBudget111111111111111111111111111111 invoke [1]
+Program ComputeBudget111111111111111111111111111111 success
+Program CAMMCzo5YL8w4VFF8KVHrK22GGUsp5VTaW7grrKgrWqK invoke [1]
+Program log: Instruction: SwapV2
+Program log: AnchorError occurred. Error Code: LiquidityInsufficient. Error Number: 6016. Error Message: Liquidity insufficient.
+Program CAMMCzo5YL8w4VFF8KVHrK22GGUsp5VTaW7grrKgrWqK consumed 33376 of 1399850 compute units
+Program CAMMCzo5YL8w4VFF8KVHrK22GGUsp5VTaW7grrKgrWqK failed: custom program error: 0x1780

@@ -6,7 +6,7 @@ The liquidation went through even though the TSLAx refresh logged `PriceIsLowerT
 
 ## Fork run (2026-12-13)
 
-Run: `node scripts/spike/liquidate-once.mjs --shock 16`, Surfpool 1.2.1, fork clock at slot 481,069,715 when the run started. `results/tslax.json` now holds this run only.
+Run: `node scripts/spike/liquidate-once.mjs --shock 16`, Surfpool 1.2.1, fork clock at slot 481,069,715 when the run started. The run's results file is [`docs/spikes/spike-3-results.json`](spike-3-results.json) (it was `results/tslax.json` until the sweep replaced it).
 
 | Step | What the fork returned |
 | --- | --- |
