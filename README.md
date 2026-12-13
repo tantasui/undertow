@@ -17,6 +17,8 @@ npm run verify    # re-checks every claim from results/ and logs/; offline, no k
 npm test          # the arithmetic and the verify command, on made-up numbers
 ```
 
+`npm run viewer` builds the report viewer into `site/`: one static page with the thresholds, a chart and every liquidation round, each number linked to its transaction log. Open `site/index.html` in a browser; it needs no server.
+
 `verify` reads the recorded runs in `results/` and the transaction logs in `logs/`. It re-derives T1, T2 and stranded debt from the recorded rounds, checks that every transaction those numbers rest on succeeded, and rewrites the status column below. It does **not** re-execute the transactions: it replays the recorded transaction logs. Re-executing from recorded account fixtures (`npm run replay`) depends on whether Surfpool can start offline from those accounts. That has not been tested yet.
 
 ## Claims

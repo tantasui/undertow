@@ -1,5 +1,7 @@
 node_modules/
 dist/
+# Report viewer build output: npm run viewer
+site/
 
 # Secrets: the Coingecko key and RPC URLs live only in .env
 .env

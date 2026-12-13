@@ -11,7 +11,8 @@
     "verify": "node scripts/verify.mjs",
     "test": "node --test \"test/**/*.test.mjs\"",
     "scan:keys": "sh scripts/scan-keys.sh",
-    "sweep": "node scripts/run.mjs"
+    "sweep": "node scripts/run.mjs",
+    "viewer": "node scripts/build-viewer.mjs"
   },
   "dependencies": {
     "@kamino-finance/klend-sdk": "^14.0.2",
