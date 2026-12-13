@@ -13,7 +13,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { computeMetrics, formatAtomic, formatUsdc, isComplete, roundProfit } from './lib/metrics.mjs';
+import { collateralValueAfterPrefix, computeMetrics, formatAtomic, formatUsdc, isComplete, roundProfit } from './lib/metrics.mjs';
 import { CLAIM_IDS, evaluate, loadRuns, makeLogReader, saleTxs } from './lib/claims.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -128,9 +128,7 @@ function galleryMarkdown(runs) {
       const byShock = new Map(liquidated.map((s) => [s.shockPct, s]));
       for (const o of m.outcomes) {
         const s = byShock.get(o.shockPct);
-        const prefix = o.rounds.findIndex((r) => !r.profitable);
-        const last = (prefix < 0 ? s.rounds : s.rounds.slice(0, prefix)).at(-1);
-        const value = last ? last.collateralValueUsdAfter : s.start.collateralValueUsd;
+        const value = collateralValueAfterPrefix(s, o);
         const valueText = o.strandedDebt > 0n ? (typeof value === 'number' ? value.toLocaleString('en-US', { maximumFractionDigits: 2 }) : 'not recorded') : '';
         parts.push(`| ${o.shockPct}% | ${o.rounds.length} | ${s.stopReason ?? 'not recorded'} | ${formatUsdc(o.debtAfterPrefix)} | ${o.healthyAfterPrefix ? 'no' : 'yes'} | ${formatUsdc(o.strandedDebt)} | ${valueText} |`);
       }

@@ -54,6 +54,14 @@ export function shockOutcome(shock, where) {
   };
 }
 
+// Oracle-price value (USD) of the collateral left after the profitable prefix: the collateral
+// that backs stranded debt. Undefined if the runner did not record it.
+export function collateralValueAfterPrefix(shock, outcome) {
+  const firstLoss = outcome.rounds.findIndex((r) => !r.profitable);
+  const last = (firstLoss < 0 ? shock.rounds ?? [] : shock.rounds.slice(0, firstLoss)).at(-1);
+  return last ? last.collateralValueUsdAfter : shock.start?.collateralValueUsd;
+}
+
 // A shock whose liquidation was cut short (a spike that runs one round, or a run that hit an
 // error) says nothing about where liquidators stop or what debt is left, so it is not tested.
 export const INCOMPLETE_STOP_REASONS = new Set(['round-limit', 'error']);
