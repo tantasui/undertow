@@ -32,5 +32,21 @@
         "refreshTx": "3Si5P1HDNJ3be9WphfjU8Q3uU6BosZNux7Wpdb31YpyMabwH3sYVZPVfS3qoD1z9uiM16zzbSLsJHKkyrBJQEXfX"
       }
     }
-  ]
+  ],
+  "position": {
+    "obligation": "9QmaYuBbQb168TT5NeCNvp8D3LwhsLgE5haVR3B2cKEh",
+    "owner": "CHcu9HbjQnvtnCQw5yJzmKdgPcRwYXpFLKr9WPJCzipM",
+    "forkSlot": 481062428,
+    "maxLtvPct": 55,
+    "ltvPctAfterBorrow": 54.8900001,
+    "collateralAtomic": "10000000000",
+    "debtUsdcAtomic": "19173452576",
+    "txs": [
+      "33Urqjz3cnTQVQ9632cVLZrnn34aZP8UNb166hCR6skxk7uNF9kWHR1vMAnWCajp3RwiyepcT1jPh726ooXwy376",
+      "3mTzSfegxQxxAXZNcTJ9JAD9ivE5jxZs31wcv8fSQnT8MTsHn2m8zsZ2WyBPFUvUNNw3Aokjsbh5b2fSaXAJGUdH",
+      "4q9mtiNBgSEQgCuxYur6bYxSJYbyHPjMy1LSCneHE3tX5kQDvC3429n8vyEGEr5B8yxejwQJTDg3cWSJp39KKjUP",
+      "3Zg2Q8BzSbDYpuU7vHsAGdnwvETaxRsGHKwZvWvu3Yp9JNKTd2Bft5YRUJswuyvw6CuzXTKuctf9fcUoxgfAazKu",
+      "3qnNcRPXpgngeL2ndyzpEvN8hJko4wce3gb4EYxbSzMtoVgYLFT7H6PJdYnRoQQZq6TQ2mJK4FXGbvWvEB19TCDx"
+    ]
+  }
 }

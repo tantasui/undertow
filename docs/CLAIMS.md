@@ -11,7 +11,7 @@ Status means:
 
 | Claim | Pass mark | Command | Log file | Status |
 | --- | --- | --- | --- | --- |
-| (a) A TSLAx position can be opened at max LTV on the fork | LTV after the borrow is at most the reserve's max LTV and no more than 0.5 percentage points below it; every deposit and borrow transaction has a successful Kamino log | `npm run verify -- --claim a` | `results/*.json` → `position.txs` → `logs/<sig>.log` | not run |
+| (a) A TSLAx position can be opened at max LTV on the fork | LTV after the borrow is at most the reserve's max LTV and no more than 0.5 percentage points below it; every deposit and borrow transaction has a successful Kamino log | `npm run verify -- --claim a` | `results/*.json` → `position.txs` → `logs/<sig>.log` | pass |
 | (b) Overwriting the oracle account changes the price the reserve reads | At every shock, the written price is within 0.1% of `priceBefore × (1 − shock)`, the reserve reads that price back within 0.1% after a refresh, and the refresh transaction succeeded | `npm run verify -- --claim b` | `shocks[].oracle.refreshTx` → `logs/<sig>.log` | pass |
 | (c) A real Kamino liquidation executes | At least one `LiquidateObligationAndRedeemReserveCollateral` transaction has a successful Kamino log | `npm run verify -- --claim c` | `shocks[].rounds[].liquidateTx` → `logs/<sig>.log` | not run |
 | (d) Seized collateral sells through a real pool | At least one sale through a recorded pool address has a successful log from the pool's program and returned more than 0 USDC | `npm run verify -- --claim d` | `shocks[].rounds[].sellTx` → `logs/<sig>.log` | not run |
@@ -31,7 +31,7 @@ Status means:
 ## Last verify run
 
 <!-- verify:start -->
-- (a) **not run**: results/tslax.json: no position recorded
+- (a) **pass**: results/tslax.json: LTV 54.8900001% vs max 55%; 5 transactions succeeded
 - (b) **pass**: results/tslax.json: reserve read the written price at 1 shocks (within 0.1%)
 - (c) **not run**: results/tslax.json: no liquidation rounds recorded
 - (d) **not run**: results/tslax.json: no sales recorded
