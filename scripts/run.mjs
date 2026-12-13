@@ -119,7 +119,7 @@ async function runShock(shockPct, shock, sender) {
     refreshTx: shockRefresh.sig,
   };
   const start = await fetchObligation(rpc, pos.obligation);
-  shock.start = { debtUsdcAtomic: start.debtUsdcAtomic, healthy: start.healthy, ltvPct: start.ltvPct };
+  shock.start = { debtUsdcAtomic: start.debtUsdcAtomic, healthy: start.healthy, ltvPct: start.ltvPct, collateralValueUsd: start.depositedValueUsd };
   console.error(`[${shockPct}%] reserve reads $${reserve1.marketPriceUsd}; LTV ${start.ltvPct}%; healthy ${start.healthy}`);
   if (start.healthy) {
     shock.stopReason = 'not-liquidatable';
@@ -198,6 +198,7 @@ async function runShock(shockPct, shock, sender) {
       debtAfterUsdcAtomic: current.debtUsdcAtomic,
       healthyAfter: current.healthy,
       ltvPctAfter: current.ltvPct,
+      collateralValueUsdAfter: current.depositedValueUsd, // obligation's deposited value at the oracle price, after the refresh
       poolPriceBeforeUsd: sale.priceBefore,
       poolPriceAfterUsd: sale.priceAfter,
     });
@@ -248,7 +249,7 @@ async function main() {
     run.forkSlot ??= shock.forkSlot;
     saveLogs(sender);
     const m = computeMetrics(run);
-    run.reported = { t1ShockPct: m.t1ShockPct, t2ShockPct: m.t2ShockPct, badDebtUsdcAtomic: m.badDebtByShock };
+    run.reported = { t1ShockPct: m.t1ShockPct, t2ShockPct: m.t2ShockPct, strandedDebtUsdcAtomic: m.strandedDebtByShock };
     console.error(`[${shockPct}%] stop: ${shock.stopReason}; ${shock.rounds.length} rounds`);
     if (args.save) {
       mkdirSync(join(ROOT, 'results'), { recursive: true });

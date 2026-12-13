@@ -1,14 +1,12 @@
-TBD - fill from logs
-<!-- Replace the line above with one sentence and real numbers from results/, for example:
-"A max-LTV TSLAx loan on Kamino liquidates profitably up to an X% price gap; at a Y% gap the lender is left with $Z of bad debt."
-Every number in it must appear in the gallery below and pass npm run verify. -->
+A max-LTV TSLAx loan the size of Kamino's whole TSLAx reserve can't be liquidated at a profit after a 16% gap; a 100-TSLAx loan holds until 30%.
+<!-- Every number in the line above must appear in the gallery below and pass npm run verify. -->
 
 # Undertow
 
 Undertow runs real Kamino liquidations on a local fork of Solana mainnet to find where tokenized-stock collateral stops being recoverable. It opens a TSLAx loan at the maximum loan-to-value, writes a lower price into the oracle (a weekend gap that shows up at Monday open), then liquidates it in rounds and sells the seized TSLAx through real on-chain pools. It reports two thresholds:
 
 - **T1**: the smallest tested gap at which a liquidation round loses money for the liquidator.
-- **T2**: the smallest tested gap at which the lender is left with bad debt.
+- **T2**: the smallest tested gap at which debt is stranded: left in an unhealthy loan that no liquidator can clear at a profit. Stranded debt is not a loss on the lender's books (the collateral can still be worth more than the debt at the oracle price); it is debt the lender carries until the price recovers or liquidity returns.
 
 Every number below comes from a recorded transaction, and one command re-checks them all.
 
@@ -19,7 +17,7 @@ npm run verify    # re-checks every claim from results/ and logs/; offline, no k
 npm test          # the arithmetic and the verify command, on made-up numbers
 ```
 
-`verify` reads the recorded runs in `results/` and the transaction logs in `logs/`. It re-derives T1, T2 and bad debt from the recorded rounds, checks that every transaction those numbers rest on succeeded, and rewrites the status column below. It does **not** re-execute the transactions: it replays the recorded transaction logs. Re-executing from recorded account fixtures (`npm run replay`) depends on whether Surfpool can start offline from those accounts. That has not been tested yet.
+`verify` reads the recorded runs in `results/` and the transaction logs in `logs/`. It re-derives T1, T2 and stranded debt from the recorded rounds, checks that every transaction those numbers rest on succeeded, and rewrites the status column below. It does **not** re-execute the transactions: it replays the recorded transaction logs. Re-executing from recorded account fixtures (`npm run replay`) depends on whether Surfpool can start offline from those accounts. That has not been tested yet.
 
 ## Claims
 

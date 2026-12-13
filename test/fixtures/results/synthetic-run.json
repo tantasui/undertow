@@ -50,6 +50,6 @@
   "reported": {
     "t1ShockPct": 20,
     "t2ShockPct": 20,
-    "badDebtUsdcAtomic": { "5": "0", "10": "0", "20": "750000000" }
+    "strandedDebtUsdcAtomic": { "5": "0", "10": "0", "20": "750000000" }
   }
 }

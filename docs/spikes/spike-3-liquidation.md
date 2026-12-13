@@ -20,7 +20,7 @@ Run: `node scripts/spike/liquidate-once.mjs --shock 16`, Surfpool 1.2.1, fork cl
 
 Evidence (logs in `logs/`): [refresh after shock](../../logs/ZKcRF43WPmDGHPFCGg7961thD67Z8f2PkBkNwoXDFjVVEHbFNpwGy1mbHhcyqZifhn6kY39bZUXdgktHxaVEj9c.log), [liquidation](../../logs/ZS9m6ApSEDMqg51Dxb14eRyiEzZ1uHTwV18qs6FGVoAQoweJpjZnRe4YxLhBa5EWhfhtbmsocZfyWSSbf57nnQN.log), [sale](../../logs/5DJQzkja5sHJURZ9ULhcSN8MoM9xBq6kLmbe7ik59Fz95najqEjc2Lmgimau3jiAcvaFYDsGuHyJxrR5Exs3SV7v.log). The results file lists all ten transactions. Amounts come from each transaction's pre/post token balances, not from quotes.
 
-The run stops after one round on purpose (`stopReason: "round-limit"`). Verify and the gallery leave such a shock out of T1, T2 and bad debt.
+The run stops after one round on purpose (`stopReason: "round-limit"`). Verify and the gallery leave such a shock out of T1, T2 and stranded debt.
 
 ## Choosing the pool
 

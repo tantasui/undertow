@@ -1,5 +1,5 @@
 // Pure functions that turn a recorded run (results/*.json, schema undertow/run@1)
-// into liquidator profit, T1, T2 and bad debt. No I/O here, so tests can feed made-up runs.
+// into liquidator profit, T1, T2 and stranded debt. No I/O here, so tests can feed made-up runs.
 // The format is described in docs/results-format.md.
 
 export function big(value, field) {
@@ -20,9 +20,11 @@ export function roundProfit(round, where) {
 }
 
 // Outcome of one shock. Rounds run in order; the "profitable prefix" is every round before the
-// first one with profit < 0. Bad debt is the debt left after that prefix, counted only if the
-// obligation is still unhealthy: debt left in an obligation that is healthy again is an
-// ordinary, collateralised loan, not a loss.
+// first one with profit < 0. Stranded debt is the debt left after that prefix, counted only if the
+// obligation is still unhealthy: debt no liquidator can clear at a profit. It is not a loss on the
+// lender's books (the collateral may still be worth more than the debt at the oracle price); it is
+// debt the lender carries until the price recovers or liquidity returns. Debt left in an
+// obligation that is healthy again is an ordinary loan and is not counted.
 export function shockOutcome(shock, where) {
   if (!shock.start || typeof shock.start.healthy !== 'boolean') {
     throw new Error(`${where}.start.healthy must be true or false`);
@@ -41,14 +43,14 @@ export function shockOutcome(shock, where) {
     }
     return { index: i + 1, profit, profitable: profit >= 0n };
   });
-  const badDebt = healthy || debt <= 0n ? 0n : debt;
+  const strandedDebt = healthy || debt <= 0n ? 0n : debt;
   return {
     shockPct: shock.shockPct,
     rounds,
     anyUnprofitable: rounds.some((r) => !r.profitable),
     debtAfterPrefix: debt,
     healthyAfterPrefix: healthy,
-    badDebt,
+    strandedDebt,
   };
 }
 
@@ -58,15 +60,15 @@ export const INCOMPLETE_STOP_REASONS = new Set(['round-limit', 'error']);
 export const isComplete = (shock) => !INCOMPLETE_STOP_REASONS.has(shock.stopReason);
 
 // T1: smallest shock where any round's profit is below zero.
-// T2: smallest shock where bad debt (as defined above) is above zero.
+// T2: smallest shock where stranded debt (as defined above) is above zero.
 // null means "not reached at any tested shock". Only complete shocks count.
 export function computeMetrics(run) {
   const shocks = (run.shocks ?? []).filter(isComplete).sort((a, b) => a.shockPct - b.shockPct);
   const outcomes = shocks.map((s) => shockOutcome(s, `shocks[shockPct=${s.shockPct}]`));
   const t1 = outcomes.find((o) => o.anyUnprofitable)?.shockPct ?? null;
-  const t2 = outcomes.find((o) => o.badDebt > 0n)?.shockPct ?? null;
-  const badDebtByShock = Object.fromEntries(outcomes.map((o) => [String(o.shockPct), o.badDebt.toString()]));
-  return { outcomes, t1ShockPct: t1, t2ShockPct: t2, badDebtByShock };
+  const t2 = outcomes.find((o) => o.strandedDebt > 0n)?.shockPct ?? null;
+  const strandedDebtByShock = Object.fromEntries(outcomes.map((o) => [String(o.shockPct), o.strandedDebt.toString()]));
+  return { outcomes, t1ShockPct: t1, t2ShockPct: t2, strandedDebtByShock };
 }
 
 export function formatAtomic(atomic, decimals) {

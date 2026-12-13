@@ -11,7 +11,7 @@
 //    (liquidate_obligation_and_redeem_reserve_collateral_v2) and receives TSLAx.
 // 5. It sells that TSLAx into the deepest public TSLAx/USDC pool (Raydium CLMM).
 // 6. Refresh and record the obligation after the round. Stops after one round (stopReason
-//    "round-limit"), so this run counts for claims (c) and (d) but not for T1, T2 or bad debt.
+//    "round-limit"), so this run counts for claims (c) and (d) but not for T1, T2 or stranded debt.
 //
 // Amounts come from each transaction's pre/post token balances. Saves every log to logs/ and
 // writes a fresh results/tslax.json: everything in it comes from this one fork session.

@@ -142,21 +142,21 @@ const CHECKS = {
     return PASS(`${ok.length} sales succeeded through ${pools.length} pool(s): ${pools.join(', ')}`);
   },
 
-  // (e) T1, (f) T2, (g) bad debt: re-derived from the rounds; every round used needs both logs.
+  // (e) T1, (f) T2, (g) stranded debt: re-derived from the rounds; every round used needs both logs.
   e: (run, log) => checkMetric(run, log, 't1ShockPct', 'T1'),
   f: (run, log) => checkMetric(run, log, 't2ShockPct', 'T2'),
   g(run, log) {
     const pre = metricPreconditions(run, log);
     if (pre) return pre;
-    const reported = run.reported.badDebtUsdcAtomic;
-    if (!reported) return NOT_RUN('no bad debt reported');
-    const { badDebtByShock } = computeMetrics(run);
-    for (const [shock, value] of Object.entries(badDebtByShock)) {
+    const reported = run.reported.strandedDebtUsdcAtomic;
+    if (!reported) return NOT_RUN('no stranded debt reported');
+    const { strandedDebtByShock } = computeMetrics(run);
+    for (const [shock, value] of Object.entries(strandedDebtByShock)) {
       if (reported[shock] !== value) return FAIL(`shock ${shock}%: reported ${reported[shock]}, recomputed ${value}`);
     }
-    const extra = Object.keys(reported).filter((k) => !(k in badDebtByShock));
-    if (extra.length) return FAIL(`bad debt reported for untested shocks ${extra.join(', ')}`);
-    return PASS(Object.entries(badDebtByShock).map(([k, v]) => `${k}%: ${formatUsdc(v)} USDC`).join('; '));
+    const extra = Object.keys(reported).filter((k) => !(k in strandedDebtByShock));
+    if (extra.length) return FAIL(`stranded debt reported for untested shocks ${extra.join(', ')}`);
+    return PASS(Object.entries(strandedDebtByShock).map(([k, v]) => `${k}%: ${formatUsdc(v)} USDC`).join('; '));
   },
 };
 
@@ -288,16 +288,22 @@ function galleryMarkdown(runs) {
     const m = computeMetrics({ ...run, shocks: liquidated });
     const cut = liquidated.filter((s) => !isComplete(s));
     if (cut.length) {
-      parts.push('', `Stopped early, so not part of T1, T2 or bad debt: ${cut.map((s) => `${s.shockPct}% (${s.stopReason})`).join(', ')}.`);
+      parts.push('', `Stopped early, so not part of T1, T2 or stranded debt: ${cut.map((s) => `${s.shockPct}% (${s.stopReason})`).join(', ')}.`);
     }
     if (!m.outcomes.length) {
-      parts.push('', 'T1, T2 and bad debt: not run (no shock was liquidated to the end).');
+      parts.push('', 'T1, T2 and stranded debt: not run (no shock was liquidated to the end).');
     } else {
       parts.push('', `T1 = ${m.t1ShockPct ?? 'not reached'}${m.t1ShockPct != null ? '%' : ''}, T2 = ${m.t2ShockPct ?? 'not reached'}${m.t2ShockPct != null ? '%' : ''}`);
-      parts.push('', '| Shock | Rounds | Stopped because | Debt left after profitable rounds (USDC) | Obligation still unhealthy | Bad debt (USDC) |', '| --- | --- | --- | --- | --- | --- |');
+      parts.push('', 'Stranded debt is debt no liquidator can clear at a profit through the pool. The collateral still backing it is shown at the oracle price: it is not a loss on the books, it is debt the lender carries until the price recovers or liquidity returns.');
+      parts.push('', '| Shock | Rounds | Stopped because | Debt left after profitable rounds (USDC) | Obligation still unhealthy | Stranded debt (USDC) | Collateral behind it, at the oracle price (USD) |', '| --- | --- | --- | --- | --- | --- | --- |');
       const byShock = new Map(liquidated.map((s) => [s.shockPct, s]));
       for (const o of m.outcomes) {
-        parts.push(`| ${o.shockPct}% | ${o.rounds.length} | ${byShock.get(o.shockPct).stopReason ?? 'not recorded'} | ${formatUsdc(o.debtAfterPrefix)} | ${o.healthyAfterPrefix ? 'no' : 'yes'} | ${formatUsdc(o.badDebt)} |`);
+        const s = byShock.get(o.shockPct);
+        const prefix = o.rounds.findIndex((r) => !r.profitable);
+        const last = (prefix < 0 ? s.rounds : s.rounds.slice(0, prefix)).at(-1);
+        const value = last ? last.collateralValueUsdAfter : s.start.collateralValueUsd;
+        const valueText = o.strandedDebt > 0n ? (typeof value === 'number' ? value.toLocaleString('en-US', { maximumFractionDigits: 2 }) : 'not recorded') : '';
+        parts.push(`| ${o.shockPct}% | ${o.rounds.length} | ${s.stopReason ?? 'not recorded'} | ${formatUsdc(o.debtAfterPrefix)} | ${o.healthyAfterPrefix ? 'no' : 'yes'} | ${formatUsdc(o.strandedDebt)} | ${valueText} |`);
       }
     }
     parts.push('', '| Shock | Round | Repaid (USDC) | Collateral seized | Sold for (USDC) | Liquidator profit (USDC) | Result | Evidence |', '| --- | --- | --- | --- | --- | --- | --- | --- |');

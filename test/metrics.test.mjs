@@ -21,16 +21,16 @@ const round = (repaid, sold, debtAfter, healthyAfter) => ({
 });
 const shock = (shockPct, rounds, start = { debtUsdcAtomic: '1000', healthy: false }) => ({ shockPct, start, rounds });
 
-test('synthetic run: T1, T2 and bad debt', () => {
+test('synthetic run: T1, T2 and stranded debt', () => {
   const m = computeMetrics(synthetic());
   assert.equal(m.t1ShockPct, 20);
   assert.equal(m.t2ShockPct, 20);
-  assert.deepEqual(m.badDebtByShock, { 5: '0', 10: '0', 20: '750000000' });
+  assert.deepEqual(m.strandedDebtByShock, { 5: '0', 10: '0', 20: '750000000' });
 });
 
-test('debt left in an obligation that is healthy again is not bad debt', () => {
+test('debt left in an obligation that is healthy again is not stranded debt', () => {
   const m = computeMetrics({ shocks: [shock(5, [round(250, 260, 750, true)])] });
-  assert.equal(m.badDebtByShock['5'], '0');
+  assert.equal(m.strandedDebtByShock['5'], '0');
   assert.equal(m.t2ShockPct, null);
 });
 
@@ -42,25 +42,25 @@ test('T2 can come before T1: collateral runs out while every round is profitable
   assert.equal(m.t1ShockPct, 25);
 });
 
-test('rounds after the first unprofitable one do not reduce bad debt', () => {
+test('rounds after the first unprofitable one do not reduce stranded debt', () => {
   const m = computeMetrics({
     shocks: [shock(30, [round(250, 260, 750, false), round(200, 150, 550, false), round(200, 250, 350, false)])],
   });
-  assert.equal(m.badDebtByShock['30'], '750');
+  assert.equal(m.strandedDebtByShock['30'], '750');
   assert.equal(m.t1ShockPct, 30);
 });
 
-test('a shock that leaves the position healthy has no rounds and no bad debt', () => {
+test('a shock that leaves the position healthy has no rounds and no stranded debt', () => {
   const m = computeMetrics({ shocks: [shock(2, [], { debtUsdcAtomic: '1000', healthy: true })] });
-  assert.deepEqual(m.badDebtByShock, { 2: '0' });
+  assert.deepEqual(m.strandedDebtByShock, { 2: '0' });
   assert.equal(m.t1ShockPct, null);
 });
 
-test('a shock stopped by a round limit or an error gives no T1, T2 or bad debt', () => {
+test('a shock stopped by a round limit or an error gives no T1, T2 or stranded debt', () => {
   const stopped = (reason) => ({ ...shock(16, [round(250, 260, 750, false)]), stopReason: reason });
   for (const reason of ['round-limit', 'error']) {
     const m = computeMetrics({ shocks: [stopped(reason), { ...shock(20, [round(250, 240, 750, false)]), stopReason: 'unprofitable' }] });
-    assert.deepEqual(m.badDebtByShock, { 20: '1000' }, reason);
+    assert.deepEqual(m.strandedDebtByShock, { 20: '1000' }, reason);
     assert.equal(m.t1ShockPct, 20, reason);
     assert.equal(m.t2ShockPct, 20, reason);
   }
@@ -104,11 +104,11 @@ function withCopy(mutate) {
   }
 }
 
-test('verify fails a hand-edited T1 and bad debt', () => {
+test('verify fails a hand-edited T1 and stranded debt', () => {
   const { code, out } = withCopy((dir) => {
     const run = synthetic();
     run.reported.t1ShockPct = 10;
-    run.reported.badDebtUsdcAtomic['20'] = '1';
+    run.reported.strandedDebtUsdcAtomic['20'] = '1';
     writeFileSync(join(dir, 'results/synthetic-run.json'), JSON.stringify(run));
   });
   assert.equal(code, 1, out);

@@ -61,7 +61,8 @@ The runner writes one JSON file per asset to `results/` and one log file per tra
       },
       "start": {                           // after the shock, before any liquidation
         "debtUsdcAtomic": "0",
-        "healthy": false                   // false = liquidatable
+        "healthy": false,                  // false = liquidatable
+        "collateralValueUsd": 0            // the obligation's collateral at the shocked oracle price (read after refresh)
       },
       "rounds": [
         {
@@ -75,20 +76,21 @@ The runner writes one JSON file per asset to `results/` and one log file per tra
           "usdcFromSaleAtomic": "0",       // USDC received, net of the pool's swap fee
           "otherCostsUsdcAtomic": "0",     // any cost not already netted out of the sale; "0" if none
           "debtAfterUsdcAtomic": "0",      // obligation debt after this round
-          "healthyAfter": false            // obligation healthy after this round?
+          "healthyAfter": false,           // obligation healthy after this round?
+          "collateralValueUsdAfter": 0     // collateral left, at the oracle price, after this round
         }
       ],
       "stopReason": "repaid | healthy | unprofitable | collateral-exhausted | not-liquidatable | round-limit | error"
       // round-limit and error mean the liquidation was cut short (a spike that runs one round, or
-      // a failure): the rounds still count for claims (c) and (d), but the shock is left out of T1, T2 and bad debt.
+      // a failure): the rounds still count for claims (c) and (d), but the shock is left out of T1, T2 and stranded debt.
     }
   ],
   "reported": {                            // what the runner computed; verify recomputes and compares
     "t1ShockPct": null,                    // null = not reached at any tested shock
     "t2ShockPct": null,
-    "badDebtUsdcAtomic": { "10": "0" }     // one entry per tested shock
+    "strandedDebtUsdcAtomic": { "10": "0" }     // one entry per tested shock
   }
 }
 ```
 
-The definitions of profit, T1, T2 and bad debt are in [CLAIMS.md](CLAIMS.md#definitions). The test fixture `test/fixtures/synthetic-run.json` is a made-up example of this shape, used only by `npm test`.
+The definitions of profit, T1, T2 and stranded debt are in [CLAIMS.md](CLAIMS.md#definitions). The test fixture `test/fixtures/synthetic-run.json` is a made-up example of this shape, used only by `npm test`.

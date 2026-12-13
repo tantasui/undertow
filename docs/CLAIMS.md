@@ -16,16 +16,16 @@ Status means:
 | (c) A real Kamino liquidation executes | At least one `LiquidateObligationAndRedeemReserveCollateral` transaction has a successful Kamino log | `npm run verify -- --claim c` | `shocks[].rounds[].liquidateTx` → `logs/<sig>.log` | pass |
 | (d) Seized collateral sells through a real pool | At least one sale through a recorded pool address has a successful log from the pool's program and returned more than 0 USDC | `npm run verify -- --claim d` | `shocks[].rounds[].sellTx` → `logs/<sig>.log` | pass |
 | (e) T1: the smallest tested shock where a liquidation round loses money | T1 recomputed from the recorded rounds equals the reported T1; every round has successful liquidation and sale logs | `npm run verify -- --claim e` | `reported.t1ShockPct`, all round logs | pass |
-| (f) T2: the smallest tested shock where the lender is left with bad debt | T2 recomputed from the recorded rounds equals the reported T2; every round has successful liquidation and sale logs | `npm run verify -- --claim f` | `reported.t2ShockPct`, all round logs | pass |
-| (g) Bad debt at each tested shock | Bad debt recomputed for every tested shock equals the reported figure to the last atomic unit of USDC | `npm run verify -- --claim g` | `reported.badDebtUsdcAtomic`, all round logs | pass |
+| (f) T2: the smallest tested shock where debt is stranded (no liquidator can clear it at a profit) | T2 recomputed from the recorded rounds equals the reported T2; every round has successful liquidation and sale logs | `npm run verify -- --claim f` | `reported.t2ShockPct`, all round logs | pass |
+| (g) Stranded debt at each tested shock | Stranded debt recomputed for every tested shock equals the reported figure to the last atomic unit of USDC | `npm run verify -- --claim g` | `reported.strandedDebtUsdcAtomic`, all round logs | pass |
 
 ## Definitions
 
 - **Liquidator profit** for a round = USDC received from the sale (already net of the pool's swap fee) − USDC repaid − any other cost recorded in `otherCostsUsdcAtomic`. If the pool runs out of liquidity mid-sale, the collateral left unsold counts as worth 0: there is nowhere on the fork to sell it.
 - **Profitable prefix**: the rounds at one shock, in order, up to the first round with profit below zero.
 - **T1** = the smallest tested shock where any round's profit is below zero.
-- **Bad debt** at a shock = the debt left after the profitable prefix, **if the obligation is still unhealthy** at that point; otherwise 0. If a partial liquidation makes the obligation healthy again, the debt left is an ordinary collateralised loan, not a loss, and is not counted.
-- **T2** = the smallest tested shock where bad debt is above zero.
+- **Stranded debt** at a shock = the debt left after the profitable prefix, **if the obligation is still unhealthy** at that point; otherwise 0. It is debt no liquidator can clear at a profit. It is not a loss on the lender's books: the collateral still backing it can be worth more than the debt at the oracle price, and the gallery shows that value. The lender carries the debt until the price recovers or liquidity returns. If a partial liquidation makes the obligation healthy again, the debt left is an ordinary collateralised loan, not a loss, and is not counted.
+- **T2** = the smallest tested shock where stranded debt is above zero.
 - T1 and T2 are only as fine as the tested shock list. "T1 = 20%" means a round lost money at 20% and at no smaller tested shock. It does not mean 19% is safe.
 
 ## Last verify run
