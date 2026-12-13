@@ -56,6 +56,16 @@ test('a shock that leaves the position healthy has no rounds and no bad debt', (
   assert.equal(m.t1ShockPct, null);
 });
 
+test('a shock stopped by a round limit or an error gives no T1, T2 or bad debt', () => {
+  const stopped = (reason) => ({ ...shock(16, [round(250, 260, 750, false)]), stopReason: reason });
+  for (const reason of ['round-limit', 'error']) {
+    const m = computeMetrics({ shocks: [stopped(reason), { ...shock(20, [round(250, 240, 750, false)]), stopReason: 'unprofitable' }] });
+    assert.deepEqual(m.badDebtByShock, { 20: '1000' }, reason);
+    assert.equal(m.t1ShockPct, 20, reason);
+    assert.equal(m.t2ShockPct, 20, reason);
+  }
+});
+
 test('amounts must be integer strings', () => {
   assert.throws(() => computeMetrics({ shocks: [shock(5, [{ ...round(1, 2, 0, true), repaidUsdcAtomic: 1.5 }])] }), /integer string/);
 });

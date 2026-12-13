@@ -52,11 +52,16 @@ export function shockOutcome(shock, where) {
   };
 }
 
+// A shock whose liquidation was cut short (a spike that runs one round, or a run that hit an
+// error) says nothing about where liquidators stop or what debt is left, so it is not tested.
+export const INCOMPLETE_STOP_REASONS = new Set(['round-limit', 'error']);
+export const isComplete = (shock) => !INCOMPLETE_STOP_REASONS.has(shock.stopReason);
+
 // T1: smallest shock where any round's profit is below zero.
 // T2: smallest shock where bad debt (as defined above) is above zero.
-// null means "not reached at any tested shock".
+// null means "not reached at any tested shock". Only complete shocks count.
 export function computeMetrics(run) {
-  const shocks = [...(run.shocks ?? [])].sort((a, b) => a.shockPct - b.shockPct);
+  const shocks = (run.shocks ?? []).filter(isComplete).sort((a, b) => a.shockPct - b.shockPct);
   const outcomes = shocks.map((s) => shockOutcome(s, `shocks[shockPct=${s.shockPct}]`));
   const t1 = outcomes.find((o) => o.anyUnprofitable)?.shockPct ?? null;
   const t2 = outcomes.find((o) => o.badDebt > 0n)?.shockPct ?? null;

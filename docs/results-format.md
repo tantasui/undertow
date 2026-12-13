@@ -63,7 +63,9 @@ The runner writes one JSON file per asset to `results/` and one log file per tra
           "healthyAfter": false            // obligation healthy after this round?
         }
       ],
-      "stopReason": "repaid | healthy | unprofitable | collateral-exhausted | not-liquidatable | error"
+      "stopReason": "repaid | healthy | unprofitable | collateral-exhausted | not-liquidatable | round-limit | error"
+      // round-limit and error mean the liquidation was cut short (a spike that runs one round, or
+      // a failure): the rounds still count for claims (c) and (d), but the shock is left out of T1, T2 and bad debt.
     }
   ],
   "reported": {                            // what the runner computed; verify recomputes and compares

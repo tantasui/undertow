@@ -13,7 +13,7 @@
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { big, computeMetrics, formatAtomic, formatUsdc, roundProfit, txSucceeded } from './lib/metrics.mjs';
+import { big, computeMetrics, formatAtomic, formatUsdc, isComplete, roundProfit, txSucceeded } from './lib/metrics.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const CLAIM_IDS = ['a', 'b', 'c', 'd', 'e', 'f', 'g'];
@@ -244,11 +244,19 @@ function galleryMarkdown(runs) {
       continue;
     }
     const m = computeMetrics({ ...run, shocks: liquidated });
-    parts.push('', `T1 = ${m.t1ShockPct ?? 'not reached'}${m.t1ShockPct != null ? '%' : ''}, T2 = ${m.t2ShockPct ?? 'not reached'}${m.t2ShockPct != null ? '%' : ''}`);
-    parts.push('', '| Shock | Rounds | Stopped because | Debt left after profitable rounds (USDC) | Obligation still unhealthy | Bad debt (USDC) |', '| --- | --- | --- | --- | --- | --- |');
-    const byShock = new Map(liquidated.map((s) => [s.shockPct, s]));
-    for (const o of m.outcomes) {
-      parts.push(`| ${o.shockPct}% | ${o.rounds.length} | ${byShock.get(o.shockPct).stopReason ?? 'not recorded'} | ${formatUsdc(o.debtAfterPrefix)} | ${o.healthyAfterPrefix ? 'no' : 'yes'} | ${formatUsdc(o.badDebt)} |`);
+    const cut = liquidated.filter((s) => !isComplete(s));
+    if (cut.length) {
+      parts.push('', `Stopped early, so not part of T1, T2 or bad debt: ${cut.map((s) => `${s.shockPct}% (${s.stopReason})`).join(', ')}.`);
+    }
+    if (!m.outcomes.length) {
+      parts.push('', 'T1, T2 and bad debt: not run (no shock was liquidated to the end).');
+    } else {
+      parts.push('', `T1 = ${m.t1ShockPct ?? 'not reached'}${m.t1ShockPct != null ? '%' : ''}, T2 = ${m.t2ShockPct ?? 'not reached'}${m.t2ShockPct != null ? '%' : ''}`);
+      parts.push('', '| Shock | Rounds | Stopped because | Debt left after profitable rounds (USDC) | Obligation still unhealthy | Bad debt (USDC) |', '| --- | --- | --- | --- | --- | --- |');
+      const byShock = new Map(liquidated.map((s) => [s.shockPct, s]));
+      for (const o of m.outcomes) {
+        parts.push(`| ${o.shockPct}% | ${o.rounds.length} | ${byShock.get(o.shockPct).stopReason ?? 'not recorded'} | ${formatUsdc(o.debtAfterPrefix)} | ${o.healthyAfterPrefix ? 'no' : 'yes'} | ${formatUsdc(o.badDebt)} |`);
+      }
     }
     parts.push('', '| Shock | Round | Repaid (USDC) | Collateral seized | Sold for (USDC) | Liquidator profit (USDC) | Result | Evidence |', '| --- | --- | --- | --- | --- | --- | --- | --- |');
     for (const s of liquidated) {
