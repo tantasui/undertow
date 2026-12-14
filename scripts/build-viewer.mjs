@@ -335,6 +335,109 @@ function claimsTable() {
 
 // ---- page -------------------------------------------------------------------------------
 
+// ---- Coingecko market data (results/pools.json, written by npm run pools) ---------------
+
+const poolsPath = join(ROOT, 'results', 'pools.json');
+const market = existsSync(poolsPath) ? JSON.parse(readFileSync(poolsPath, 'utf8')) : null;
+const dollars = (n) => '$' + Math.round(n).toLocaleString('en-US');
+const signedPct = (n) => `${n < 0 ? '−' : '+'}${Math.abs(n).toFixed(2)}%`;
+const day = (iso, opts) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-US', { timeZone: 'UTC', ...opts });
+const poolLink = (p, text) => `<a href="https://www.geckoterminal.com/solana/pools/${esc(p.address)}">${text}</a>`;
+
+function poolsTable() {
+  const usdcPools = market.pools.filter((p) => /\bUSDC\b/.test(p.name));
+  const rows = usdcPools.map((p) => {
+    const share = p.liquidityUsd / market.usdcPairedLiquidityUsd;
+    const used = p.address === market.poolUsedByRuns;
+    return `<tr${used ? ' class="used"' : ''}>
+  <td>${poolLink(p, esc(p.name))} <span class="sub">${esc(p.dex)}</span>${used ? ' <strong class="tag">used by the runs</strong>' : ''}</td>
+  <td class="num">${dollars(p.liquidityUsd)}</td>
+  <td><div class="share"><span class="meter"><span style="width:${(share * 100).toFixed(1)}%"></span></span><span class="num">${pct(share * 100, 1)}</span></div></td>
+</tr>`;
+  });
+  return `<div class="scroll"><table class="pools"><thead><tr><th scope="col">Pool quoted in USDC</th><th scope="col" class="num">Liquidity</th><th scope="col">Share of USDC liquidity</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
+}
+
+// Two sizes: a wide chart, and a compact one for phones with fewer ticks and a shorter label.
+function weekendChart(w, compact = false) {
+  const W = compact ? 340 : 640, H = compact ? 200 : 190, m = compact ? { l: 18, r: 18, t: 40, b: 44 } : { l: 16, r: 16, t: 36, b: 44 };
+  const step = compact ? 10 : 5, r = compact ? 4 : 5, lane = compact ? 10 : 13;
+  const lo = -32, hi = Math.max(5, Math.ceil(Math.max(...w.moves.map((x) => x.movePct)) / 5) * 5);
+  const x = (v) => m.l + ((v - lo) / (hi - lo)) * (W - m.l - m.r);
+  const base = H - m.b;
+  const minGap = Math.min(...gaps), maxGap = Math.max(...gaps);
+  const out = [];
+  // The band of gaps the sweep tests, and the smallest of them as a reference line.
+  out.push(`<rect class="band" x="${x(-maxGap)}" y="${m.t - 24}" width="${x(-minGap) - x(-maxGap)}" height="${base - m.t + 24}" />`);
+  out.push(`<text class="tick" x="${x(-maxGap) + 6}" y="${m.t - 10}">${compact ? 'Tested' : `Gaps the sweep tests (${minGap}–${maxGap}%)`}</text>`);
+  out.push(`<line class="ref" x1="${x(-minGap)}" x2="${x(-minGap)}" y1="${m.t - 24}" y2="${base}" />`);
+  out.push(`<line class="base" x1="${m.l}" x2="${W - m.r}" y1="${base}" y2="${base}" />`);
+  for (let t = -30; t <= hi; t += step) {
+    out.push(`<text class="tick" x="${x(t)}" y="${base + 18}" text-anchor="middle">${t === 0 ? '0%' : t < 0 ? `−${-t}%` : `+${t}%`}</text>`);
+  }
+  out.push(`<text class="tick" x="${compact ? W / 2 : W / 2 + 40}" y="${base + 38}" text-anchor="middle">Friday close to Monday close</text>`);
+  // Stack dots that would overlap into lanes.
+  const lanes = [];
+  const worst = w.moves.reduce((a, b) => (b.movePct < a.movePct ? b : a));
+  for (const mv of [...w.moves].sort((a, b) => a.movePct - b.movePct)) {
+    const cx = x(mv.movePct);
+    let ln = lanes.findIndex((last) => cx - last >= 2 * r + 3);
+    if (ln < 0) ln = lanes.length;
+    lanes[ln] = cx;
+    const cy = base - r - 4 - ln * lane;
+    const tip = [
+      `${day(mv.friday, { weekday: 'short', month: 'short', day: 'numeric' })} → ${day(mv.monday, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })}`,
+      `${price(mv.fridayClose)} → ${price(mv.mondayClose)}`,
+      `${signedPct(mv.movePct)}`,
+    ];
+    out.push(`<g class="hit" tabindex="0" data-tip="${esc(tip.join('\n'))}" aria-label="${esc(tip.join(', '))}"><circle class="halo" cx="${cx}" cy="${cy}" r="${r + 4}" /><circle class="dot" cx="${cx}" cy="${cy}" r="${r}" /></g>`);
+    if (mv === worst) {
+      out.push(`<text class="val" x="${cx}" y="${cy - r - 7}" text-anchor="middle">${signedPct(mv.movePct)}</text>`);
+    }
+  }
+  return `<svg class="${compact ? 'compact' : 'full'}" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="weekend-title weekend-desc">${out.join('')}</svg>`;
+}
+
+function weekendTable(w) {
+  const rows = [...w.moves]
+    .sort((a, b) => a.movePct - b.movePct)
+    .map((mv) => `<tr><td>${day(mv.friday, { month: 'short', day: 'numeric' })} → ${day(mv.monday, { month: 'short', day: 'numeric', year: 'numeric' })}</td><td class="num">${price(mv.fridayClose)}</td><td class="num">${price(mv.mondayClose)}</td><td class="num">${signedPct(mv.movePct)}</td></tr>`);
+  return `<table><thead><tr><th scope="col">Weekend</th><th scope="col" class="num">Friday close</th><th scope="col" class="num">Monday close</th><th scope="col" class="num">Move</th></tr></thead><tbody>${rows.join('')}</tbody></table>`;
+}
+
+function marketSection() {
+  if (!market) return '';
+  const used = market.pools.find((p) => p.address === market.poolUsedByRuns);
+  const usdcCount = market.pools.filter((p) => /\bUSDC\b/.test(p.name)).length;
+  const w = market.weekend;
+  const minGap = Math.min(...gaps);
+  const reached = w.moves.filter((mv) => mv.movePct <= -minGap).length;
+  const poolAnswer = used
+    ? `${market.poolUsedRankByLiquidity === 1 ? 'Yes.' : 'Not the deepest.'} Coingecko lists ${market.pools.length} TSLAx pools on Solana. Of these, ${usdcCount} are quoted in USDC, holding ${dollars(market.usdcPairedLiquidityUsd)} between them; only those can repay a USDC loan directly. The pool the runs sell through ranks ${market.poolUsedRankByLiquidity} of ${market.pools.length} by liquidity, with ${dollars(used.liquidityUsd)}: ${pct((used.liquidityUsd / market.usdcPairedLiquidityUsd) * 100, 1)} of the USDC-quoted liquidity. A liquidator who split each sale across the other USDC pools would do somewhat better than these runs.`
+    : `The pool the runs sell through is not in Coingecko's list of TSLAx pools.`;
+  return `<section aria-labelledby="market">
+  <h2 id="market">Checked against market data</h2>
+  <p>Two questions decide whether the thresholds above mean anything: did the runs sell into the pool a real liquidator would use, and how do the tested gaps compare with real weekends? Both are answered from Coingecko’s on-chain data.</p>
+
+  <h3 class="q">Is this the pool a liquidator would use?</h3>
+  <p>${poolAnswer}</p>
+  ${poolsTable()}
+  ${DATA_BY}
+
+  <figure>
+    <figcaption>
+      <h3 id="weekend-title">How big do weekend gaps get?</h3>
+      <p class="sub" id="weekend-desc">Friday close to Monday close on the same pool, every weekend in ${w.poolHistoryDays} days of history. ${w.fell} of ${w.weekends} weekends fell; the worst was ${signedPct(w.worstMovePct)} (${day(w.worstWeekend.friday, { month: 'short', day: 'numeric' })} to ${day(w.worstWeekend.monday, { month: 'short', day: 'numeric', year: 'numeric' })}). ${reached === 0 ? `None fell ${minGap}% or more, so every gap the sweep tests is larger than any weekend on record here: the thresholds are a stress test, not a forecast.` : `${reached} fell ${minGap}% or more.`}</p>
+    </figcaption>
+    <div class="chart weekend">${weekendChart(w)}${weekendChart(w, true)}</div>
+    <p class="chart-note">One dot per weekend. The token trades through the weekend, so this measures the tokenized price, not the stock, and already includes what the on-chain market priced in before Monday. It is a proxy.</p>
+    <details class="table"><summary>Show as a table</summary><div class="scroll">${weekendTable(w)}</div></details>
+    ${DATA_BY}
+  </figure>
+  <p class="sub">From <a href="${REPO}/blob/main/results/pools.json"><code>results/pools.json</code></a>, written by <code>npm run pools</code> on ${day(market.generatedAt.slice(0, 10), { month: 'short', day: 'numeric', year: 'numeric' })}. The Coingecko responses are saved in <code>data/coingecko/</code>, so it reruns without a key.</p>
+</section>`;
+}
+
 const CSS = `
 :root {
   color-scheme: light;
@@ -382,7 +485,7 @@ figure { margin: 16px 0 0; background: var(--surface); border: 1px solid var(--b
 figcaption h3 { display: block; }
 .legend { display: flex; gap: 16px; flex-wrap: wrap; list-style: none; padding: 0; margin: 8px 0 0; color: var(--ink-2); font-size: 0.9rem; }
 .legend li { display: flex; align-items: center; gap: 6px; }
-.chart { position: relative; overflow-x: auto; }
+.chart { position: relative; }
 .chart svg { display: block; width: 100%; height: auto; }
 svg .grid { stroke: var(--grid); stroke-width: 1; }
 svg .base { stroke: var(--axis); stroke-width: 1; }
@@ -395,6 +498,20 @@ svg .hit:focus { outline: none; }
 .tip { position: absolute; pointer-events: none; background: var(--surface); color: var(--ink); border: 1px solid var(--border); box-shadow: 0 4px 16px rgba(0,0,0,0.12); border-radius: 6px; padding: 8px 10px; font-size: 0.85rem; white-space: pre-line; max-width: 300px; z-index: 2; }
 .tip b { font-weight: 600; }
 .chart-note { color: var(--ink-2); font-size: 0.85rem; margin: 8px 0 0; }
+h3.q { margin-top: 24px; }
+table.pools { margin-top: 4px; }
+table.pools tr.used td { background: var(--surface); }
+.tag { font-size: 0.75rem; font-weight: 600; border: 1px solid var(--axis); border-radius: 4px; padding: 1px 6px; margin-left: 4px; white-space: nowrap; }
+.share { display: grid; grid-template-columns: 1fr 3.5em; align-items: center; gap: 10px; min-width: 200px; }
+.meter { flex: 1; height: 8px; border-radius: 4px; background: var(--grid); overflow: hidden; display: block; }
+.meter > span { display: block; height: 100%; border-radius: 4px; background: var(--axis); }
+tr.used .meter > span { background: var(--series-1); }
+svg .band { fill: var(--grid); fill-opacity: 0.55; }
+svg .ref { stroke: var(--ink-2); stroke-width: 1.5; stroke-dasharray: 6 4; }
+svg .dot { fill: var(--series-1); stroke: var(--surface); stroke-width: 2; }
+svg .halo { fill: transparent; }
+svg .hit:hover .halo, svg .hit:focus-visible .halo { fill: var(--grid); }
+.weekend svg.compact { display: none; max-width: 420px; margin: 0 auto; }
 .databy { color: var(--ink-2); font-size: 0.8rem; margin: 20px 0 0; }
 .databy a { color: inherit; }
 figure .databy { margin: 10px 0 0; }
@@ -434,15 +551,14 @@ ol.steps, ul.limits { padding-left: 22px; max-width: 46em; }
 ol.steps li, ul.limits li { margin-bottom: 8px; }
 footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--grid); color: var(--ink-2); font-size: 0.85rem; }
 footer p { max-width: none; }
-@media (max-width: 560px) { main { padding-top: 20px; } .run dd { font-size: 1.35rem; } svg text { font-size: 19px; } figure { padding: 16px 12px; } }
+@media (max-width: 560px) { main { padding-top: 20px; } .run dd { font-size: 1.35rem; } svg text { font-size: 19px; } .weekend svg.full { display: none; } .weekend svg.compact { display: block; } .weekend svg.compact text { font-size: 12px; } .share { grid-template-columns: 1fr; min-width: 0; } .share .meter { display: none; } figure { padding: 16px 12px; } }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 `;
 
 // Hover and keyboard focus on a bar shows its numbers next to it.
 const JS = `
 (() => {
-  const box = document.querySelector('.chart');
-  if (!box) return;
+  for (const box of document.querySelectorAll('.chart')) {
   const tip = document.createElement('div');
   tip.className = 'tip';
   tip.hidden = true;
@@ -466,6 +582,7 @@ const JS = `
     el.addEventListener('mouseleave', hide);
     el.addEventListener('focus', () => show(el));
     el.addEventListener('blur', hide);
+  }
   }
   // A link to a gap opens its details.
   const openTarget = () => {
@@ -516,6 +633,8 @@ ${thresholds()}
     ${DATA_BY}
   </figure>
 </section>
+
+${marketSection()}
 
 <section aria-labelledby="rounds">
   <h2 id="rounds">Every liquidation round</h2>
