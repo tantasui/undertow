@@ -154,10 +154,10 @@ The results format is in [docs/results-format.md](docs/results-format.md).
 - **One validator, no competition.** Surfpool runs a single local validator, so there is no MEV, no competing liquidators and no congestion. A real liquidation can do worse.
 - **The fork copies state on first read.** Each mainnet account is copied the first time something reads it, so a rerun on another day starts from a different market. The recorded logs are the evidence for the published numbers. A fresh run reproduces the method, not the exact figures.
 - **A synthetic position.** The loan is one we open at max LTV, not a real borrower's obligation. The results say what happens to a position like that, not how much of Kamino's book is at risk.
-- **One pool, static liquidity providers.** Arbitrage and liquidations both trade against one Raydium pool. Its liquidity providers do not add or withdraw during the run, and the other TSLAx pools (Orca, Meteora) are not used. Collateral the pool cannot take counts as worth nothing.
+- **One pool, static liquidity providers.** Arbitrage and liquidations both trade against one Raydium pool: the deepest, holding 79.3% of TSLAx's USDC-paired liquidity (see [Data](#data)). The other 20.7%, spread over four shallower USDC pools, is not used, so a liquidator who split the sale across venues would do somewhat better than these numbers. Liquidity providers do not add or withdraw during the run. Collateral the pool cannot take counts as worth nothing.
 - **Extra USDC for the large position.** The USDC reserve could not lend enough for a max-LTV loan on all the reserve's TSLAx, so a lender deposits USDC first. That makes the loan possible; it does not change how liquidation works.
 - **On-chain pools only.** Seized collateral is sold only through pools on the fork. Off-chain RFQ liquidity, which Jupiter's risk report names as the exit while US markets are closed, is not modelled.
-- **The gap is written, not observed.** We write the shocked price into the oracle account. That models a jump at Monday open, not the oracle provider's real behaviour.
+- **The gap is written, not observed.** We write the shocked price into the oracle account. That models a jump at Monday open, not the oracle provider's real behaviour. The smallest gap tested, 16%, is larger than any Friday-to-Monday move in this pool's 183-day history, where the worst was −10.07% (see [Data](#data)).
 - **Thresholds are as coarse as the gap list.** "T1 = 20%" means a round lost money at 20% and at no smaller tested gap. It does not mean 19% is safe.
 - **One asset, one market**: TSLAx in Kamino's xStocks market.
 
@@ -165,7 +165,13 @@ The results format is in [docs/results-format.md](docs/results-format.md).
 
 Data by Coingecko API.
 
-Coingecko's on-chain token-pools endpoint is used to find the pools a liquidator can sell TSLAx into. This is not built yet.
+`npm run pools` ([scripts/pools.mjs](scripts/pools.mjs)) answers two questions about the runs from Coingecko's on-chain endpoints, and writes [results/pools.json](results/pools.json). Responses are cached in `data/coingecko/`, which is committed, so a rerun needs no key; `npm run pools -- --refresh` goes to the network and needs `COINGECKO_API_KEY` in `.env`.
+
+**Is the pool the runs sell into the one a liquidator would use?** Coingecko lists 20 TSLAx pools on Solana. Five are quoted in USDC, holding $2,443,299 between them; only those can repay a USDC debt. The pool the runs sell through, Raydium CLMM `8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF`, is the deepest of all 20 at $1,936,877, which is 79.3% of the USDC-paired liquidity. The next USDC pool holds $315,129.
+
+**How big is a weekend gap in practice?** Friday close to Monday close on that pool's own history: 183 days, 26 weekends, of which 10 fell. The worst was **−10.07%** (Friday 2026-12-04 to Monday 2026-12-07). No weekend in that history fell 16% or more. The sweep starts at 16%, so **every gap it tests is larger than any weekend this pool has seen**: the thresholds are a stress test, not a forecast. The tokenized price trades through the weekend, so this measures the token, not the stock, and it already includes whatever the on-chain market priced in before Monday's open. It is a proxy.
+
+Liquidity events are not available for this pool: Coingecko does not track them for Raydium CLMM on Solana (`npm run pools -- --refresh` was run against `/liquidity_events`, which returns "Liquidity events are not tracked for this network or DEX"). Modelling liquidity providers withdrawing during a gap would need another source.
 
 ## Keys
 

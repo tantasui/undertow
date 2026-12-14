@@ -1,0 +1,366 @@
+{
+  "schema": "undertow/pools@1",
+  "asset": "TSLAx",
+  "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+  "generatedAt": "2026-12-14T17:14:42.855Z",
+  "source": "Coingecko API",
+  "poolUsedByRuns": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
+  "poolUsedRankByLiquidity": 1,
+  "usdcPairedLiquidityUsd": 2443298.8825000003,
+  "pools": [
+    {
+      "address": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
+      "name": "TSLAx / USDC",
+      "dex": "raydium-clmm",
+      "liquidityUsd": 1936876.9911,
+      "volume24hUsd": 1274185.27793081,
+      "basePriceUsd": 364.01549104
+    },
+    {
+      "address": "HHQUnUbmWLrYzkscDY1C3deEFbGtiGBGoHjpANogmvum",
+      "name": "TSLAx / USDC",
+      "dex": "raydium-clmm",
+      "liquidityUsd": 315128.5221,
+      "volume24hUsd": 67430.7527820398,
+      "basePriceUsd": 364.01549104
+    },
+    {
+      "address": "6FQQyf7UcyU86TZC1cmAcfC4a18SJyDggEKtQfTJWmfs",
+      "name": "TSLAx / USDC",
+      "dex": "byreal",
+      "liquidityUsd": 136741.39,
+      "volume24hUsd": 42212.7421479778,
+      "basePriceUsd": 364.01549104
+    },
+    {
+      "address": "8k2c9Kiavx5pbWc2dmzhL7vFp11sLgMcKFfSueq8haAh",
+      "name": "TSLA / TSLAx",
+      "dex": "meteora",
+      "liquidityUsd": 65546.4178,
+      "volume24hUsd": 286603.745522597,
+      "basePriceUsd": 363.8133601758
+    },
+    {
+      "address": "9p7abUFv31ycgu9kckvnoqMMvBy67dqTDM2m6HP9xokN",
+      "name": "TSLAx / USDC",
+      "dex": "orca",
+      "liquidityUsd": 48645.7694,
+      "volume24hUsd": 71712.664432945,
+      "basePriceUsd": 363.8693186798
+    },
+    {
+      "address": "CKmjDiqBCRqR8xk5FjnFiQXuCFsGchiLv9YwYVnE5RJ8",
+      "name": "TSLAx / SOL",
+      "dex": "raydium-clmm",
+      "liquidityUsd": 28135.8004,
+      "volume24hUsd": 23247.3026972415,
+      "basePriceUsd": 364.3502306195
+    },
+    {
+      "address": "2PKK3Ta1YLAY3Ce1MorU9MGaZSMrqKxcJoeb7RxtZu57",
+      "name": "OPTIMUS / TSLAx",
+      "dex": "pumpswap",
+      "liquidityUsd": 24936.2525,
+      "volume24hUsd": 1081.4120608929,
+      "basePriceUsd": 0.00009714376867
+    },
+    {
+      "address": "CHGfdEfKFYDWGPASCsZnpkDzvpLKNEVoAb4UEorPPkGK",
+      "name": "TSLAx / SOL",
+      "dex": "meteora",
+      "liquidityUsd": 20241.2464,
+      "volume24hUsd": 34452.12683453,
+      "basePriceUsd": 364.3922349584
+    },
+    {
+      "address": "DUwtJPMrZge9p45uV1bh7VaY1sdxxrhuToawFGH2VEgy",
+      "name": "GROKTIMUS / TSLAx",
+      "dex": "pumpswap",
+      "liquidityUsd": 12695.0448,
+      "volume24hUsd": 2106.9003676735,
+      "basePriceUsd": 0.00002076293447
+    },
+    {
+      "address": "F1EgQMrKDdRCJfsGwmcv7dY7ncxxGzduDwkEWDsdBLwU",
+      "name": "IDLE / TSLAx",
+      "dex": "raydium-clmm",
+      "liquidityUsd": 6227.645,
+      "volume24hUsd": 5828.4753864391,
+      "basePriceUsd": 0.001001441148
+    },
+    {
+      "address": "A3w2AHBj4Wo8oKucv7vY3eW9VY3QQd61YxANDujNWur2",
+      "name": "TSLAx / USDC",
+      "dex": "hadron",
+      "liquidityUsd": 5906.2099,
+      "volume24hUsd": 1614.6325253358,
+      "basePriceUsd": 361.263807501
+    },
+    {
+      "address": "89764USFivcJh2PiQ2TFnJK2ZjMqTjK8UGSYSwXefDDL",
+      "name": "MI / TSLAx",
+      "dex": "pump-fun",
+      "liquidityUsd": 2684.4168,
+      "volume24hUsd": 7389.2100279465,
+      "basePriceUsd": 0.000003088445173
+    },
+    {
+      "address": "GBj8JJHzuJBGcSdfwmo146gMdqwA5x4FDt3hWEfmRcKZ",
+      "name": "Cyber / TSLAx",
+      "dex": "pump-fun",
+      "liquidityUsd": 2575.5237,
+      "volume24hUsd": 4128.9821630751,
+      "basePriceUsd": 0.000003119983462
+    },
+    {
+      "address": "DgwetEa55SfzBBeLHEgZ6ZyQf8srshFL7GF7jbBuJAzA",
+      "name": "HP / TSLAx",
+      "dex": "pump-fun",
+      "liquidityUsd": 2485.5226,
+      "volume24hUsd": 7426.4922429999,
+      "basePriceUsd": 0.000003181189477
+    },
+    {
+      "address": "Cz8Fn3QJ2G1GE921df2DNuc9acApyoCbSoQY8wfPDL1k",
+      "name": "Cyber / TSLAx",
+      "dex": "pump-fun",
+      "liquidityUsd": 2483.8214,
+      "volume24hUsd": 9269.7925322003,
+      "basePriceUsd": 0.000003139633755
+    },
+    {
+      "address": "7HPuWMsKtQTis9N3L2Pt4j7Ucxuuz6pjs5oHoykh7Tnw",
+      "name": "OPTIMAS / TSLAx",
+      "dex": "pump-fun",
+      "liquidityUsd": 2461.1551,
+      "volume24hUsd": 6899.3022219116,
+      "basePriceUsd": 0.000003141445744
+    },
+    {
+      "address": "CgupWvm7Bw1L6zVaqMXejpA5DXFPdnnXDNKG285j5ppM",
+      "name": "S3XY / TSLAx",
+      "dex": "pump-fun",
+      "liquidityUsd": 2440.2269,
+      "volume24hUsd": 9339.4112329011,
+      "basePriceUsd": 0.000003159533232
+    },
+    {
+      "address": "6nuZnXN9hypDfPDsJVxtPDYDZVPbGQ6KWEwxmV9Q32Nb",
+      "name": "Abundance / TSLAx",
+      "dex": "pump-fun",
+      "liquidityUsd": 2422.3072,
+      "volume24hUsd": 8959.3742313302,
+      "basePriceUsd": 0.00000308032382
+    },
+    {
+      "address": "CVz1mRrHvpfNwiYrifkoR4yTpPsKAxpqQNwMKyUAgPXy",
+      "name": "TWIX / TSLAx",
+      "dex": "pump-fun",
+      "liquidityUsd": 2422.2122,
+      "volume24hUsd": 7292.721230286,
+      "basePriceUsd": 0.000003096141868
+    },
+    {
+      "address": "KPVj73nKH5LdwUQhjPsEBmNcngMSwkGpMeTgpCHahCr",
+      "name": "OPTIMAS / TSLAx",
+      "dex": "pump-fun",
+      "liquidityUsd": 2403.7505,
+      "volume24hUsd": 11683.1792530553,
+      "basePriceUsd": 0.000003091099608
+    }
+  ],
+  "weekend": {
+    "poolHistoryDays": 183,
+    "weekends": 26,
+    "fell": 10,
+    "worstMovePct": -10.066376999259061,
+    "worstWeekend": {
+      "friday": "2026-12-04",
+      "monday": "2026-12-07"
+    },
+    "moves": [
+      {
+        "friday": "2026-06-19",
+        "monday": "2026-06-22",
+        "fridayClose": 400.53276072282057,
+        "mondayClose": 403.27082601186703,
+        "movePct": 0.6836058264260872
+      },
+      {
+        "friday": "2026-06-26",
+        "monday": "2026-06-29",
+        "fridayClose": 379.09219295031977,
+        "mondayClose": 410.5301481146287,
+        "movePct": 8.292957689167938
+      },
+      {
+        "friday": "2026-07-03",
+        "monday": "2026-07-06",
+        "fridayClose": 398.28772042704543,
+        "mondayClose": 417.88623729395675,
+        "movePct": 4.920693222953931
+      },
+      {
+        "friday": "2026-07-10",
+        "monday": "2026-07-13",
+        "fridayClose": 407.20838261797377,
+        "mondayClose": 392.1317154310499,
+        "movePct": -3.7024451928014943
+      },
+      {
+        "friday": "2026-07-17",
+        "monday": "2026-07-20",
+        "fridayClose": 380.34287627351904,
+        "mondayClose": 369.50720574749096,
+        "movePct": -2.848921644646695
+      },
+      {
+        "friday": "2026-07-24",
+        "monday": "2026-07-27",
+        "fridayClose": 311.14649880092884,
+        "mondayClose": 307.563177035346,
+        "movePct": -1.1516510002175764
+      },
+      {
+        "friday": "2026-07-31",
+        "monday": "2026-08-03",
+        "fridayClose": 308.74388975841634,
+        "mondayClose": 322.5304898838015,
+        "movePct": 4.465383958261592
+      },
+      {
+        "friday": "2026-08-07",
+        "monday": "2026-08-10",
+        "fridayClose": 328.96116485339655,
+        "mondayClose": 330.3836201851739,
+        "movePct": 0.43240828515770136
+      },
+      {
+        "friday": "2026-08-14",
+        "monday": "2026-08-17",
+        "fridayClose": 340.6562627788549,
+        "mondayClose": 340.14091541970674,
+        "movePct": -0.15128075290449472
+      },
+      {
+        "friday": "2026-08-21",
+        "monday": "2026-08-24",
+        "fridayClose": 364.6457067228323,
+        "mondayClose": 348.7890156205863,
+        "movePct": -4.348519894764226
+      },
+      {
+        "friday": "2026-08-28",
+        "monday": "2026-08-31",
+        "fridayClose": 346.6550847993607,
+        "mondayClose": 367.405872752517,
+        "movePct": 5.986004205063538
+      },
+      {
+        "friday": "2026-09-04",
+        "monday": "2026-09-07",
+        "fridayClose": 353.56552269799937,
+        "mondayClose": 354.1576472920361,
+        "movePct": 0.16747237952340507
+      },
+      {
+        "friday": "2026-09-11",
+        "monday": "2026-09-14",
+        "fridayClose": 364.6070914581594,
+        "mondayClose": 358.9400797371011,
+        "movePct": -1.5542790729589073
+      },
+      {
+        "friday": "2026-09-18",
+        "monday": "2026-09-21",
+        "fridayClose": 364.688033971984,
+        "mondayClose": 376.11345480719143,
+        "movePct": 3.1329300034245584
+      },
+      {
+        "friday": "2026-09-25",
+        "monday": "2026-09-28",
+        "fridayClose": 373.07652177710327,
+        "mondayClose": 357.57829239727073,
+        "movePct": -4.154169044465372
+      },
+      {
+        "friday": "2026-10-02",
+        "monday": "2026-10-05",
+        "fridayClose": 371.38186816576587,
+        "mondayClose": 379.44826632475326,
+        "movePct": 2.1719956870341792
+      },
+      {
+        "friday": "2026-10-09",
+        "monday": "2026-10-12",
+        "fridayClose": 383.32421387861064,
+        "mondayClose": 377.4141896911395,
+        "movePct": -1.5417821190243701
+      },
+      {
+        "friday": "2026-10-16",
+        "monday": "2026-10-19",
+        "fridayClose": 354.0836066926996,
+        "mondayClose": 369.2264650328018,
+        "movePct": 4.276633555996364
+      },
+      {
+        "friday": "2026-10-23",
+        "monday": "2026-10-26",
+        "fridayClose": 370.884246996335,
+        "mondayClose": 393.11440077895907,
+        "movePct": 5.993825287177474
+      },
+      {
+        "friday": "2026-10-30",
+        "monday": "2026-11-02",
+        "fridayClose": 399.264732851055,
+        "mondayClose": 405.44971150050424,
+        "movePct": 1.5490921537907394
+      },
+      {
+        "friday": "2026-11-06",
+        "monday": "2026-11-09",
+        "fridayClose": 356.8871692073009,
+        "mondayClose": 379.37649529787586,
+        "movePct": 6.301522730707049
+      },
+      {
+        "friday": "2026-11-13",
+        "monday": "2026-11-16",
+        "fridayClose": 385.8503312689731,
+        "mondayClose": 380.53456171999903,
+        "movePct": -1.3776765544017326
+      },
+      {
+        "friday": "2026-11-20",
+        "monday": "2026-11-23",
+        "fridayClose": 351.04033301267066,
+        "mondayClose": 383.9561109211271,
+        "movePct": 9.376637045085177
+      },
+      {
+        "friday": "2026-11-27",
+        "monday": "2026-11-30",
+        "fridayClose": 399.2952282171094,
+        "mondayClose": 413.7217242683355,
+        "movePct": 3.612989846044927
+      },
+      {
+        "friday": "2026-12-04",
+        "monday": "2026-12-07",
+        "fridayClose": 406.8755028012642,
+        "mondayClose": 365.9178807716581,
+        "movePct": -10.066376999259061
+      },
+      {
+        "friday": "2026-12-11",
+        "monday": "2026-12-14",
+        "fridayClose": 349.5493881283882,
+        "mondayClose": 364.01549103998127,
+        "movePct": 4.138500424517896
+      }
+    ]
+  }
+}
